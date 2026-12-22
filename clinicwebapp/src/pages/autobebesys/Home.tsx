@@ -95,7 +95,7 @@ export default function Home() {
           <div className="ab-label">Security &amp; experience</div>
           <h2 id="security-title">Keep control of your data</h2>
           <p>Founder Bert Wang designed identity and access controls for a platform serving over 500,000 members. His work with Zero Trust architecture in regulated industries shapes how we test every AI pilot.</p>
-          <p>Recent security reviews for a Canadian software company cover access control, source-code review and source-code escrow. The notes are anonymous; client details are withheld.</p>
+          <p>Recent security reviews for a Canadian software company cover access control, source-code review and source-code escrow. The notes are anonymous; client details are withheld. His work also includes privacy fixes, post-attack recovery, DDoS response and performance tuning.</p>
           <div className="ab-links">
             <Link className="ab-link" to="/security">Read the security work <ArrowRight size={18} aria-hidden="true" /></Link>
             <Link className="ab-link" to="/about">Meet Bert Wang <ArrowRight size={18} aria-hidden="true" /></Link>

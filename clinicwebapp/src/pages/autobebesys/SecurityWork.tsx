@@ -69,6 +69,25 @@ const practice = [
   },
 ];
 
+const incidentWork = [
+  {
+    title: 'Privacy issue',
+    text: 'I fixed a privacy issue with a session swap and confirmed the exposure was closed.',
+  },
+  {
+    title: 'Post-attack recovery',
+    text: 'I handled the clean-up, rebuilt servers, and restored network and database services.',
+  },
+  {
+    title: 'Ransom letter and DDoS',
+    text: 'I worked through a hacker’s ransom letter and a distributed-denial-of-service (DDoS) attack.',
+  },
+  {
+    title: 'Performance tuning',
+    text: 'I tuned system performance in production.',
+  },
+];
+
 export default function SecurityWork() {
   return (
     <>
@@ -76,7 +95,7 @@ export default function SecurityWork() {
         <div className="ab-label">Security work</div>
         <h1>Security work, in brief</h1>
         <p className="ab-lede">Three recent security reviews for a Canadian software company, published anonymously. Each sets out the question, what was reviewed and what the work found.</p>
-        <p>Client names and details that could identify the system are withheld. These notes describe my review work; they are not a client endorsement or a security certification.</p>
+        <p>Client names and details that could identify the system are withheld. These notes describe work I have done; they are not a client endorsement or a security certification.</p>
         <div className="ab-list ab-work">
           {reviews.map(review => (
             <article key={review.number}>
@@ -99,6 +118,22 @@ export default function SecurityWork() {
           ))}
         </div>
       </article>
+
+      <section className="ab-incident" aria-labelledby="security-incident-title">
+        <div className="ab-wrap ab-section">
+          <div className="ab-label">Incident work</div>
+          <h2 id="security-incident-title">When the problem is already live.</h2>
+          <p className="ab-method-intro">Security reviews are one part of the work. These are hands-on situations I have handled when a privacy issue, an attack or a performance problem was already affecting a live system.</p>
+          <div className="ab-services">
+            {incidentWork.map(item => (
+              <article key={item.title}>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
 
       <section className="ab-soft" aria-labelledby="security-method-title">
         <div className="ab-wrap ab-section">

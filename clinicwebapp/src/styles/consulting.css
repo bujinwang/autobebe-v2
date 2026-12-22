@@ -115,6 +115,7 @@
 .ab-list p { margin-top: .6rem; }
 .ab-guide { max-width: 750px; }
 .ab-guide .ab-list { margin-top: 3rem; }
+.ab-incident { border-top: 1px solid var(--rule); }
 .ab-links { display: flex; flex-wrap: wrap; gap: .2rem 1.8rem; align-items: center; }
 .ab-links .ab-link { margin-top: 1.3rem; }
 .ab-work .ab-work-meta { display: flex; flex-wrap: wrap; gap: .25rem .9rem; margin-bottom: .7rem; color: var(--teal); font-size: .78rem; font-weight: 650; letter-spacing: .1em; text-transform: uppercase; }

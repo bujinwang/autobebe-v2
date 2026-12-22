@@ -36,12 +36,24 @@ test('security reviews are published as evidence with a security enquiry link', 
   expect(screen.getByRole('heading', { name: 'Where can a request reach a query?' })).toBeVisible();
   expect(screen.getByRole('heading', { name: 'Could a new team rebuild it from a clean checkout?' })).toBeVisible();
   expect(screen.getByText('Three recent security reviews for a Canadian software company, published anonymously. Each sets out the question, what was reviewed and what the work found.')).toBeVisible();
-  expect(screen.getByText('Client names and details that could identify the system are withheld. These notes describe my review work; they are not a client endorsement or a security certification.')).toBeVisible();
+  expect(screen.getByText('Client names and details that could identify the system are withheld. These notes describe work I have done; they are not a client endorsement or a security certification.')).toBeVisible();
   expect(screen.getByText(/not a client endorsement or a security certification/)).toBeVisible();
   expect(screen.getByRole('link', { name: /Discuss a security review/ })).toHaveAttribute('href', '/contact?topic=security');
   expect(screen.getByRole('link', { name: '780-278-5588' })).toHaveAttribute('href', 'tel:+17802785588');
   expect(screen.getByRole('region', { name: 'Read the rule. Then read the code.' })).toBeVisible();
   expect(screen.getByRole('region', { name: 'Can your system show where the rule is enforced?' })).toBeVisible();
+});
+
+test('the security page records incident recovery, DDoS response and performance work', () => {
+  render(<MemoryRouter><SecurityWork /></MemoryRouter>);
+  expect(screen.getByRole('region', { name: 'When the problem is already live.' })).toBeVisible();
+  for (const title of ['Privacy issue', 'Post-attack recovery', 'Ransom letter and DDoS', 'Performance tuning']) {
+    expect(screen.getByRole('heading', { name: title })).toBeVisible();
+  }
+  expect(screen.getByText('I fixed a privacy issue with a session swap and confirmed the exposure was closed.')).toBeVisible();
+  expect(screen.getByText('I handled the clean-up, rebuilt servers, and restored network and database services.')).toBeVisible();
+  expect(screen.getByText('I worked through a hacker’s ransom letter and a distributed-denial-of-service (DDoS) attack.')).toBeVisible();
+  expect(screen.getByText('I tuned system performance in production.')).toBeVisible();
 });
 
 test('the security page renders in the public layout and marks the nav item current', () => {

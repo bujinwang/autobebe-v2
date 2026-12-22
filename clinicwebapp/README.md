@@ -8,7 +8,7 @@ The public website and the clinic portal share this React application. Run the c
 | --- | --- |
 | `/` | AI consulting services, claims case study and security approach |
 | `/about` and `/blog` | Founder experience and a first-pilot guide |
-| `/security` | Anonymised security review evidence and working method |
+| `/security` | Anonymised security reviews, incident-recovery evidence and working method |
 | `/contact` and `/demo` | Enquiries and product demo requests |
 | `/platforms` | JoyTriage and AIBeautyLens downloads |
 | `/login` | Clinic staff sign-in |

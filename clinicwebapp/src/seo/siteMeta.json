@@ -23,7 +23,7 @@
     },
     "/security": {
       "title": "Security work, in brief | Autobebe Systems",
-      "description": "Anonymised notes from recent security reviews covering access control, source-code review and source-code escrow, plus Bert Wang's review method.",
+      "description": "Anonymised notes from recent security reviews, plus hands-on privacy fixes, attack recovery, DDoS response and performance tuning.",
       "schemaType": "CollectionPage"
     },
     "/platforms": {
