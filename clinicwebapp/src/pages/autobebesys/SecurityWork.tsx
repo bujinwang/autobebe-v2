@@ -10,11 +10,11 @@ const reviews = [
     title: 'Does the API enforce the rule the screen shows?',
     paragraphs: [
       'A software company asked whether restrictions its interface presented as access control were actually enforced by the service. I traced the rule from the browser request to the backend decision.',
-      'The service accepted requests the interface did not offer. I confirmed the gap with a read-only proof and reported the cause and a proposed fix privately. The details stay private.',
+      'The service accepted requests the interface did not allow. I confirmed the gap with a read-only proof and reported the cause and a proposed fix privately. The details stay private.',
     ],
     facts: [
       ['Focus', 'Access-control enforcement'],
-      ['How', 'Source review and read-only checks'],
+      ['How', 'Source-code review and read-only checks'],
       ['Result', 'Gap confirmed and reported privately'],
     ],
   },
@@ -24,12 +24,12 @@ const reviews = [
     date: '2026',
     title: 'Where can a request reach a query?',
     paragraphs: [
-      'I reviewed current and legacy codebases for SQL injection. The work followed request input into query construction and separated a path confirmed by source review from risks that were only latent.',
-      'One confirmed path reached an authorization filter through string-formatted SQL. No request was sent against a live system. The report set out a parameterised fix and a regression check.',
+      'I reviewed current and legacy codebases for SQL injection. The work followed request input into query construction and separated a path confirmed by source-code review from risks that were only latent.',
+      'One confirmed path reached an authorization filter through string-formatted SQL. No request was sent against a live system. The report set out a parameterized fix and a regression check.',
     ],
     facts: [
       ['Scope', 'Current and legacy codebases'],
-      ['How', 'Static source review; no live requests'],
+      ['How', 'Static source-code review; no live requests'],
       ['Result', 'Confirmed path, proposed fix and check'],
     ],
   },
@@ -39,7 +39,7 @@ const reviews = [
     date: '2026',
     title: 'Could a new team rebuild it from a clean checkout?',
     paragraphs: [
-      'An escrow deposit is only useful if another team can take it over and run it without the depositor’s help. I cloned the repository histories and checked the deposit against what that needs: a release baseline, reproducible dependencies, clean-checkout build evidence and a written ownership record.',
+      'An escrow deposit is only useful if another team can take it over and run it without the depositor’s help. I cloned the repository histories and checked the deposit against what a rebuild needs: a release baseline, reproducible dependencies, clean-checkout build evidence and a written ownership record.',
       'The gap was not access to the code. The deposit did not yet provide the evidence a new team would need to rebuild and run it. The report listed the blockers and the evidence the owner should supply next.',
     ],
     facts: [
@@ -76,7 +76,7 @@ export default function SecurityWork() {
         <div className="ab-label">Security work</div>
         <h1>Security work, in brief</h1>
         <p className="ab-lede">Three recent security reviews for a Canadian software company, published anonymously. Each sets out the question, what was reviewed and what the work found.</p>
-        <p>Client names and technical details are withheld. These notes describe my review work; they are not a client endorsement or a security certification.</p>
+        <p>Client names and details that could identify the system are withheld. These notes describe my review work; they are not a client endorsement or a security certification.</p>
         <div className="ab-list ab-work">
           {reviews.map(review => (
             <article key={review.number}>

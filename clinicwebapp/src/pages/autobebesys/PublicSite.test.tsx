@@ -36,6 +36,7 @@ test('security reviews are published as evidence with a security enquiry link', 
   expect(screen.getByRole('heading', { name: 'Where can a request reach a query?' })).toBeVisible();
   expect(screen.getByRole('heading', { name: 'Could a new team rebuild it from a clean checkout?' })).toBeVisible();
   expect(screen.getByText('Three recent security reviews for a Canadian software company, published anonymously. Each sets out the question, what was reviewed and what the work found.')).toBeVisible();
+  expect(screen.getByText('Client names and details that could identify the system are withheld. These notes describe my review work; they are not a client endorsement or a security certification.')).toBeVisible();
   expect(screen.getByText(/not a client endorsement or a security certification/)).toBeVisible();
   expect(screen.getByRole('link', { name: /Discuss a security review/ })).toHaveAttribute('href', '/contact?topic=security');
   expect(screen.getByRole('region', { name: 'Read the rule. Then read the code.' })).toBeVisible();
