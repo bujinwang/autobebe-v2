@@ -30,10 +30,10 @@ COPY --from=build /app/build ./build
 
 # Set environment variables
 ENV NODE_ENV=production
-ENV PORT=3001
+ENV PORT=8080
 
 # Expose port
-EXPOSE 3001
+EXPOSE 8080
 
 # Run the server
 CMD ["node", "server.js"] 

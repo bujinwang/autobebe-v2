@@ -1,291 +1,82 @@
-import React, { useState } from "react";
-import {
-  Box,
-  Container,
-  Typography,
-  Grid,
-  TextField,
-  Button,
-  Paper,
-  Alert,
-  Snackbar,
-  Card,
-  CardContent,
-  CircularProgress,
-} from "@mui/material";
-import {
-  Email as EmailIcon,
-  Phone as PhoneIcon,
-  LocationOn as LocationIcon,
-  AccessTime as ClockIcon,
-} from "@mui/icons-material";
-import contactService from "../../services/contactService";
+import React, { useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
+import { ArrowRight, CheckCircle } from 'react-feather';
+import contactService from '../../services/contactService';
 
-interface ContactInfo {
-  icon: React.ElementType;
-  title: string;
-  details: string[];
-}
-
-const contactInfo: ContactInfo[] = [
-  {
-    icon: LocationIcon,
-    title: "Visit Us",
-    details: ["7103 BRENT LN", "#1218", "Lynden  WA 98264123"],
-  },
-  {
-    icon: PhoneIcon,
-    title: "Call Us",
-    details: ["+1 (509) 486-8791", "+1 (509) 486-8791"],
-  },
-  {
-    icon: EmailIcon,
-    title: "Email Us",
-    details: ["contact@autobebesys.com", "support@autobebesys.com"],
-  },
-  {
-    icon: ClockIcon,
-    title: "Business Hours",
-    details: [
-      "Monday - Friday: 9:00 AM - 6:00 PM",
-      "Saturday: 10:00 AM - 4:00 PM",
-      "Sunday: Closed",
-    ],
-  },
-];
+const topics = {
+  strategy: 'AI strategy and budgeting',
+  pilot: 'AI pilot or workflow automation',
+  migration: 'Enterprise AI migration',
+  security: 'Security and governance',
+  demo: 'Product demo',
+  support: 'App support',
+  other: 'Other enquiry',
+};
 
 export default function Contact() {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    subject: "",
-    message: "",
-  });
-  const [snackbar, setSnackbar] = useState({
-    open: false,
-    message: "",
-    severity: "success" as "success" | "error",
-  });
-  const [loading, setLoading] = useState(false);
+  const [params] = useSearchParams();
+  const topic = params.get('topic') || '';
+  const [status, setStatus] = useState<'idle' | 'empty' | 'sending' | 'error' | 'sent'>('idle');
 
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setLoading(true);
-
-    try {
-      await contactService.sendSupportMessage(formData);
-
-      setSnackbar({
-        open: true,
-        message: "Thank you for your message. We will get back to you soon!",
-        severity: "success",
-      });
-
-      // Reset form
-      setFormData({
-        name: "",
-        email: "",
-        subject: "",
-        message: "",
-      });
-    } catch (error) {
-      console.error("Error sending message:", error);
-      setSnackbar({
-        open: true,
-        message:
-          error instanceof Error
-            ? error.message
-            : "Sorry, we couldn't send your message. Please try again later.",
-        severity: "error",
-      });
-    } finally {
-      setLoading(false);
+  async function submit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (status === 'sending') return;
+    const data = new FormData(event.currentTarget);
+    const read = (name: string) => String(data.get(name) || '').trim();
+    if (!read('message')) {
+      event.currentTarget.querySelector('textarea')?.focus();
+      setStatus('empty');
+      return;
     }
-  };
-
-  const handleCloseSnackbar = () => {
-    setSnackbar((prev) => ({ ...prev, open: false }));
-  };
+    setStatus('sending');
+    try {
+      const result = await contactService.sendSupportMessage({
+        name: read('name'), email: read('email'), subject: read('subject'), message: read('message'),
+      });
+      setStatus(result.success ? 'sent' : 'error');
+    } catch {
+      setStatus('error');
+    }
+  }
 
   return (
-    <Box sx={{ minHeight: "100vh", bgcolor: "background.default", pt: 8 }}>
-      {/* Hero Section */}
-      <Box sx={{ bgcolor: "grey.100", py: { xs: 8, md: 12 } }}>
-        <Container maxWidth="lg">
-          <Box sx={{ textAlign: "center" }}>
-            <Typography variant="h2" component="h1" gutterBottom>
-              Contact Us
-            </Typography>
-            <Typography
-              variant="h5"
-              color="text.secondary"
-              sx={{ maxWidth: "md", mx: "auto", mb: 4 }}
-            >
-              Get in touch with our team for any questions about our healthcare
-              solutions
-            </Typography>
-          </Box>
-        </Container>
-      </Box>
-
-      {/* Contact Information Cards */}
-      <Container maxWidth="lg" sx={{ py: { xs: 6, md: 8 }, mb: 6 }}>
-        <Grid container spacing={4}>
-          {contactInfo.map((info, index) => (
-            <Grid item xs={12} sm={6} md={3} key={index}>
-              <Card
-                sx={{
-                  height: "100%",
-                  transition: "transform 0.2s ease-in-out",
-                  "&:hover": {
-                    transform: "translateY(-4px)",
-                  },
-                }}
-              >
-                <CardContent sx={{ textAlign: "center" }}>
-                  <Box sx={{ mb: 2 }}>
-                    <info.icon sx={{ fontSize: 40, color: "primary.main" }} />
-                  </Box>
-                  <Typography variant="h6" gutterBottom>
-                    {info.title}
-                  </Typography>
-                  {info.details.map((detail, idx) => (
-                    <Typography
-                      key={idx}
-                      variant="body2"
-                      color="text.secondary"
-                      sx={{ mb: idx !== info.details.length - 1 ? 1 : 0 }}
-                    >
-                      {detail}
-                    </Typography>
-                  ))}
-                </CardContent>
-              </Card>
-            </Grid>
-          ))}
-        </Grid>
-      </Container>
-
-      {/* Contact Form Section */}
-      <Container maxWidth="md" sx={{ pb: 8 }}>
-        <Paper
-          component="form"
-          onSubmit={handleSubmit}
-          sx={{
-            p: { xs: 3, md: 6 },
-            boxShadow: 3,
-          }}
-        >
-          <Typography variant="h4" gutterBottom align="center">
-            Send Us a Message
-          </Typography>
-          <Typography
-            variant="body1"
-            color="text.secondary"
-            align="center"
-            sx={{ mb: 4 }}
-          >
-            Fill out the form below and we'll get back to you as soon as
-            possible
-          </Typography>
-
-          <Grid container spacing={3}>
-            <Grid item xs={12} sm={6}>
-              <TextField
-                required
-                fullWidth
-                label="Your Name"
-                name="name"
-                value={formData.name}
-                onChange={handleChange}
-                disabled={loading}
-              />
-            </Grid>
-            <Grid item xs={12} sm={6}>
-              <TextField
-                required
-                fullWidth
-                label="Email Address"
-                name="email"
-                type="email"
-                value={formData.email}
-                onChange={handleChange}
-                disabled={loading}
-              />
-            </Grid>
-            <Grid item xs={12}>
-              <TextField
-                required
-                fullWidth
-                label="Subject"
-                name="subject"
-                value={formData.subject}
-                onChange={handleChange}
-                disabled={loading}
-              />
-            </Grid>
-            <Grid item xs={12}>
-              <TextField
-                required
-                fullWidth
-                multiline
-                rows={4}
-                label="Message"
-                name="message"
-                value={formData.message}
-                onChange={handleChange}
-                disabled={loading}
-              />
-            </Grid>
-            <Grid item xs={12}>
-              <Button
-                type="submit"
-                variant="contained"
-                size="large"
-                fullWidth
-                disabled={loading}
-                sx={{
-                  mt: 2,
-                  py: 1.5,
-                  position: "relative",
-                }}
-              >
-                {loading ? (
-                  <CircularProgress size={24} color="inherit" />
-                ) : (
-                  "Send Message"
-                )}
-              </Button>
-            </Grid>
-          </Grid>
-        </Paper>
-      </Container>
-
-      {/* Snackbar for form submission feedback */}
-      <Snackbar
-        open={snackbar.open}
-        autoHideDuration={6000}
-        onClose={handleCloseSnackbar}
-        anchorOrigin={{ vertical: "bottom", horizontal: "center" }}
-      >
-        <Alert
-          onClose={handleCloseSnackbar}
-          severity={snackbar.severity}
-          sx={{ width: "100%" }}
-        >
-          {snackbar.message}
-        </Alert>
-      </Snackbar>
-    </Box>
+    <section className="ab-wrap ab-section ab-split ab-top">
+      <div>
+        <div className="ab-label">Contact</div>
+        <h1>{topic === 'demo' ? 'Request a product demo' : 'Talk to Bert'}</h1>
+        <p className="ab-lede">{topic === 'demo'
+          ? 'Tell us which app you’d like to see and how your team works today.'
+          : 'Which task takes too long? Tell me what your team does today and what you’d like to change.'}</p>
+        <p>I’m based in Edmonton, Alberta, and work with small and midsize businesses across Canada.</p>
+        <p><a className="ab-email" href="mailto:bwang@autobebesys.com">bwang@autobebesys.com</a></p>
+        <p>For help with JoyTriage or AIBeautyLens, email <a className="ab-email" href="mailto:support@autobebesys.com">support@autobebesys.com</a>.</p>
+      </div>
+      {status === 'sent' ? (
+        <div role="status" className="ab-form ab-soft">
+          <CheckCircle size={32} />
+          <h2>Message sent</h2>
+          <p>Thanks for getting in touch. We’ll reply by email.</p>
+          <button className="ab-btn" onClick={() => setStatus('idle')}>Send another message</button>
+        </div>
+      ) : (
+        <form className="ab-form ab-soft" onSubmit={submit}>
+          <label>Name<input name="name" autoComplete="name" required pattern=".*\S.*" maxLength={100} /></label>
+          <label>Email<input type="email" name="email" autoComplete="email" required maxLength={254} /></label>
+          <label>What can we help with?
+            <select name="subject" required defaultValue={Object.entries(topics).find(([key]) => key === topic)?.[1] || ''}>
+              <option value="" disabled>Choose a topic</option>
+              {Object.values(topics).map(value => <option key={value}>{value}</option>)}
+            </select>
+          </label>
+          <label>Message<textarea name="message" rows={4} required maxLength={3000} aria-describedby="ab-hint" /></label>
+          <small id="ab-hint">Please leave out patient records, client details and other confidential information.</small>
+          {status === 'empty' && <p role="alert">Please enter a message.</p>}
+          {status === 'error' && <p role="alert">We couldn’t confirm delivery. Please try again or email Bert directly.</p>}
+          <button type="submit" className="ab-btn" disabled={status === 'sending'}>
+            {status === 'sending' ? 'Sending…' : 'Send message'} <ArrowRight size={18} />
+          </button>
+        </form>
+      )}
+    </section>
   );
 }

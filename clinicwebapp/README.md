@@ -1,116 +1,51 @@
-# AutoBebe Healthcare System - Web Application
+# Autobebe Systems website and clinic portal
 
-This is the unified web application for the AutoBebe Healthcare System. Built with React and TypeScript, it combines the original clinic management interface with the AutoBebeSys patient-facing experience in a single application.
+The public website and the clinic portal share this React application. Run the commands below from `clinicwebapp/` in the `bujinwang/autobebe-v2` repository.
 
-## Features
+## Public pages
 
-### Public Features (AutoBebeSys)
-- Modern healthcare landing page
-- Healthcare blog with articles and resources
-- JoyTriage login and redirection
+| Route | Purpose |
+| --- | --- |
+| `/` | AI consulting services, claims case study and security approach |
+| `/about` and `/blog` | Founder experience and a first-pilot guide |
+| `/contact` and `/demo` | Enquiries and product demo requests |
+| `/platforms` | JoyTriage and AIBeautyLens downloads |
+| `/login` | Clinic staff sign-in |
+| `/privacy` | Existing privacy policy |
 
-### Clinic Staff Features
-- Staff authentication and authorization
-- Patient management interface
-- Appointment scheduling and management
-- Medical records management
-- Treatment plan creation and tracking
-- Dashboard analytics
-- Real-time updates
+The marketing components are in `src/pages/autobebesys/`, with the common navigation in `src/components/PublicLayout.tsx` and styles in `src/styles/consulting.css`. The clinic portal retains its own authenticated routes. Enquiries go through the existing backend endpoint `POST /api/support/message` to the support mailbox. The direct email link goes to Bert.
 
-## Tech Stack
+## Local development
 
-- React with TypeScript
-- Material-UI for clinic portal components
-- TailwindCSS for public-facing components 
-- Framer Motion for animations
-- React Context API for state management
-- JWT for authentication
-- RESTful API integration
-- Express server for production deployment
-
-## Available Scripts
-
-In the project directory, you can run:
-
-### `npm start`
-
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
-
-### `npm test`
-
-Launches the test runner in the interactive watch mode.
-
-### `npm run build`
-
-Builds the app for production to the `build` folder.
-
-### `npm run serve`
-
-Runs the production build using the Express server, useful for testing the production build locally.
-
-## Deployment
-
-This application is configured for deployment on [Fly.io](https://fly.io) using the provided Dockerfile and fly.toml configuration.
-
-To deploy the application:
-
-1. Install the Fly.io CLI
-2. Run `fly launch` (for first deployment) or `fly deploy` (for updates)
-
-## Project Structure
-
-```
-clinicwebapp/
-├── src/
-│   ├── components/       # Reusable UI components
-│   │   ├── autobebesys/  # Components for AutoBebeSys pages
-│   │   └── ...          # Clinic staff components
-│   ├── pages/           # Page components
-│   │   ├── autobebesys/  # Public-facing AutoBebeSys pages
-│   │   └── ...          # Clinic staff pages
-│   ├── services/        # API and other services
-│   ├── contexts/        # React Context providers
-│   ├── types/           # TypeScript type definitions
-│   ├── styles/          # CSS and style-related files
-│   ├── App.tsx          # Main App component with routing
-│   ├── App.css          # App-specific styles
-│   ├── index.tsx        # Application entry point
-│   └── index.css        # Global styles (includes Tailwind)
-├── public/              # Public assets
-├── node_modules/        # Project dependencies
-├── package.json         # Project configuration and dependencies
-├── tailwind.config.js   # Tailwind CSS configuration
-├── postcss.config.js    # PostCSS configuration
-├── tsconfig.json        # TypeScript configuration
-├── server.js            # Express server for production
-├── Dockerfile           # Docker configuration for Fly.io
-├── fly.toml             # Fly.io configuration
-├── .env                 # Environment variables
-└── .gitignore           # Git ignore rules
+```sh
+npm ci --legacy-peer-deps
+npm start
 ```
 
-## Getting Started
+The development server uses port 3001 by default. Set `REACT_APP_API_URL` in an untracked `.env.local` for a local API. React embeds those variables in the frontend bundle. Keep secrets out of them.
 
-1. Install dependencies:
-   ```bash
-   npm install
-   ```
+## Checks
 
-2. Set up environment variables:
-   - Copy `.env.example` to `.env`
-   - Update the API endpoint and other required variables
+```sh
+npm test -- --watchAll=false --runInBand
+npm run build
+PORT=8080 npm run serve
+```
 
-3. Start the development server:
-   ```bash
-   npm start
-   ```
+Open [the local build](http://localhost:8080). Test the navigation, product links, demo topic, the clinic sign-in page and a direct visit to a protected route while signed out. The automated tests mock the enquiry service. Submitting a form against the production API sends real email.
 
-## Related Projects
+## Hosting and release
 
-- Backend API Service: Located in `/backend`
-- Patient Mobile App: Located in `/PatientApp`
-- Clinic Web App: You are here (`/clinicwebapp`)
+GoDaddy is the registrar. Cloudflare handles DNS for `autobebesys.com`. The [www site](https://www.autobebesys.com/) runs on Fly.io as `autobebesys`. The Express container listens on port 8080, matching `fly.toml`. The backend and database are separate services.
 
-For more information about the overall project architecture and setup, please refer to the main project README in the root directory.
+A GitHub push alone does not run a deployment workflow in this repository. For an approved release, check the account, app and current release first. Run these commands from this directory with an authenticated Fly CLI.
+
+```sh
+fly auth whoami
+fly status --app autobebesys
+fly releases --app autobebesys
+fly config validate
+fly deploy --app autobebesys
+```
+
+Check [the homepage](https://www.autobebesys.com/), [clinic sign-in](https://www.autobebesys.com/login) and [apps](https://www.autobebesys.com/platforms). Check the apex domain independently. A Cloudflare 525 response requires investigating the origin TLS connection and certificate before changing application routes. Keep the existing mail records and TLS verification settings in place.

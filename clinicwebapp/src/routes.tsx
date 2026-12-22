@@ -19,13 +19,11 @@ import ForgotPasswordPage from './pages/ForgotPasswordPage';
 import ResetPasswordPage from './pages/ResetPasswordPage';
 
 // Create new components for autobebesys pages with Suspense for code splitting
-const HomePage = React.lazy(() => import('./pages/autobebesys/Home'));
 const BlogPage = React.lazy(() => import('./pages/autobebesys/Blog'));
 const JoyTriagePage = React.lazy(() => import('./pages/autobebesys/JoyTriage'));
 const AIBeautyLensPage = React.lazy(() => import('./pages/autobebesys/AIBeautyLens'));
 const AboutPage = React.lazy(() => import('./pages/autobebesys/About'));
 const ContactPage = React.lazy(() => import('./pages/autobebesys/Contact'));
-const DemoPage = React.lazy(() => import('./pages/autobebesys/Demo'));
 const PlatformsPage = React.lazy(() => import('./pages/autobebesys/Platforms'));
 const CareersPage = React.lazy(() => import('./pages/autobebesys/Careers'));
 const PrivacyPage = React.lazy(() => import('./pages/autobebesys/Privacy'));
@@ -82,11 +80,7 @@ const AppRoutes = () => {
             <ContactPage />
           </PublicLayout>
         } />
-        <Route path="/demo" element={
-          <PublicLayout>
-            <DemoPage />
-          </PublicLayout>
-        } />
+        <Route path="/demo" element={<Navigate to="/contact?topic=demo" replace />} />
         <Route path="/platforms" element={
           <PublicLayout>
             <PlatformsPage />

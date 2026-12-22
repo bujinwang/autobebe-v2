@@ -1,160 +1,39 @@
 import React from 'react';
-import {
-  Box,
-  Container,
-  Typography,
-  Grid,
-  Card,
-  CardContent,
-  useTheme,
-  alpha
-} from '@mui/material';
-
-const values = [
-  {
-    title: 'Patient-Centered Innovation',
-    description: 'Every technological advancement we make is driven by improving patient care and outcomes.'
-  },
-  {
-    title: 'Clinical Excellence',
-    description: 'We maintain the highest standards of medical accuracy and clinical best practices.'
-  },
-  {
-    title: 'Accessibility',
-    description: 'Making quality healthcare technology accessible to healthcare providers of all sizes.'
-  },
-  {
-    title: 'Security & Privacy',
-    description: 'Unwavering commitment to protecting patient data and maintaining HIPAA compliance.'
-  }
-];
+import { Link } from 'react-router-dom';
+import { ArrowUpRight } from 'react-feather';
 
 export default function About() {
-  const theme = useTheme();
-
   return (
-    <Box sx={{ minHeight: '100vh', bgcolor: 'background.default', pt: 8 }}>
-      {/* Hero Section */}
-      <Box sx={{ bgcolor: 'grey.100', py: { xs: 8, md: 12 } }}>
-        <Container maxWidth="lg">
-          <Box sx={{ textAlign: 'center' }}>
-            <Typography variant="h2" component="h1" gutterBottom>
-              About AutoBebeSys Healthcare
-            </Typography>
-            <Typography
-              variant="h5"
-              color="text.secondary"
-              sx={{ maxWidth: 'md', mx: 'auto', mb: 4 }}
-            >
-              Transforming pediatric healthcare through innovative technology solutions
-            </Typography>
-          </Box>
-        </Container>
-      </Box>
-
-      {/* Mission Section */}
-      <Box sx={{ py: { xs: 8, md: 12 }, bgcolor: 'background.paper' }}>
-        <Container maxWidth="lg">
-          <Grid container spacing={8} alignItems="center">
-            <Grid item xs={12} lg={6}>
-              <Typography variant="h3" gutterBottom>
-                Our Mission
-              </Typography>
-              <Typography variant="body1" color="text.secondary" paragraph>
-                At AutoBebeSys Healthcare, we're dedicated to revolutionizing pediatric healthcare delivery through innovative technology solutions. Our mission is to empower healthcare providers with tools that enhance patient care and streamline clinical operations.
-              </Typography>
-              <Typography variant="body1" color="text.secondary" paragraph>
-                We believe that by combining clinical expertise with cutting-edge technology, we can create more efficient, accessible, and effective healthcare systems that benefit both providers and patients.
-              </Typography>
-              <Typography variant="body1" color="text.secondary">
-                Our team of healthcare professionals and technology experts works tirelessly to develop solutions that address real-world clinical challenges and improve healthcare outcomes.
-              </Typography>
-            </Grid>
-            <Grid item xs={12} lg={6}>
-              <Box
-                component="img"
-                src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80"
-                alt="Healthcare professionals using technology"
-                sx={{
-                  width: '100%',
-                  height: 'auto',
-                  borderRadius: 2,
-                  boxShadow: 3
-                }}
-              />
-            </Grid>
-          </Grid>
-        </Container>
-      </Box>
-
-      {/* Story Section */}
-      <Box sx={{ py: { xs: 8, md: 12 }, bgcolor: 'grey.50' }}>
-        <Container maxWidth="lg">
-          <Grid container spacing={8} alignItems="center">
-            <Grid item xs={12} lg={6}>
-              <Box
-                component="img"
-                src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80"
-                alt="Team collaboration"
-                sx={{
-                  width: '100%',
-                  height: 'auto',
-                  borderRadius: 2,
-                  boxShadow: 3
-                }}
-              />
-            </Grid>
-            <Grid item xs={12} lg={6}>
-              <Typography variant="h3" gutterBottom>
-                Our Story
-              </Typography>
-              <Typography variant="body1" color="text.secondary" paragraph>
-                Founded by a team of healthcare professionals and technologists, AutoBebeSys Healthcare emerged from a shared vision to modernize pediatric healthcare delivery through technology.
-              </Typography>
-              <Typography variant="body1" color="text.secondary" paragraph>
-                Our journey began with a simple observation: healthcare providers needed better tools to manage their practices and deliver care efficiently. This insight led to the development of our flagship platform, JoyTriage.
-              </Typography>
-              <Typography variant="body1" color="text.secondary">
-                Today, we continue to innovate and expand our solutions, always keeping our focus on improving healthcare outcomes and provider efficiency.
-              </Typography>
-            </Grid>
-          </Grid>
-        </Container>
-      </Box>
-
-      {/* Core Values Section */}
-      <Box sx={{ py: { xs: 8, md: 12 }, bgcolor: 'grey.50' }}>
-        <Container maxWidth="lg">
-          <Box sx={{ textAlign: 'center', mb: 8 }}>
-            <Typography variant="h3" gutterBottom>
-              Our Core Values
-            </Typography>
-            <Typography
-              variant="h6"
-              color="text.secondary"
-              sx={{ maxWidth: 'md', mx: 'auto' }}
-            >
-              The principles that guide our innovation and development
-            </Typography>
-          </Box>
-          <Grid container spacing={4}>
-            {values.map((value, index) => (
-              <Grid item xs={12} sm={6} md={3} key={index}>
-                <Card sx={{ height: '100%', display: 'flex', flexDirection: 'column', p: 3 }}>
-                  <CardContent>
-                    <Typography variant="h6" gutterBottom>
-                      {value.title}
-                    </Typography>
-                    <Typography variant="body2" color="text.secondary">
-                      {value.description}
-                    </Typography>
-                  </CardContent>
-                </Card>
-              </Grid>
-            ))}
-          </Grid>
-        </Container>
-      </Box>
-    </Box>
+    <section className="ab-wrap ab-section ab-split ab-top">
+      <div>
+        <div className="ab-label">About Autobebe Systems</div>
+        <h1>Meet Bert Wang</h1>
+        <p className="ab-lede">I’m a solution architect and former CTO based in Edmonton. I started Autobebe Systems to give smaller Canadian businesses direct access to the kind of technical help large organizations have in-house.</p>
+        <p>When you hire me, I work with your staff to find a useful first project. I design the integration, build the pilot and help you decide whether the results justify a wider rollout.</p>
+        <p>We agree on the work and the budget for each stage. You can take the plan back to your own team or have me implement it with you.</p>
+        <div className="ab-actions">
+          <Link className="ab-btn" to="/contact">Discuss your project <ArrowUpRight size={19} /></Link>
+        </div>
+      </div>
+      <div className="ab-list">
+        <h2>Experience</h2>
+        <article>
+          <h3>Security and identity</h3>
+          <p>My work includes Zero Trust architecture, identity governance and access controls based on roles and attributes for a platform serving more than 500,000 members.</p>
+        </article>
+        <article>
+          <h3>Healthcare and insurance</h3>
+          <p>At Saskatchewan Blue Cross, I helped move mainframe applications to digital services and designed integrations across eight systems. At Alberta Blue Cross, my work included benefits, billing and the migration of historical claims.</p>
+        </article>
+        <article>
+          <h3>Legal software</h3>
+          <p>As CTO and software architect at TimeSolv, I led engineering for a legal billing platform and worked on secure access and integrations with QuickBooks, Stripe and Office 365.</p>
+        </article>
+        <article>
+          <h3>Education</h3>
+          <p>I hold master’s degrees in pattern recognition and intelligent systems from Tsinghua University and petroleum engineering from the University of Alberta.</p>
+        </article>
+      </div>
+    </section>
   );
-} 
+}

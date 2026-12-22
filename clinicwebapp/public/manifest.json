@@ -1,27 +1,11 @@
 {
-  "short_name": "AutoBebe",
-  "name": "AutoBebe Healthcare System",
+  "short_name": "Autobebe",
+  "name": "Autobebe Systems Ltd.",
   "icons": [
-    {
-      "src": "favicon.ico",
-      "sizes": "64x64 32x32 24x24 16x16",
-      "type": "image/x-icon"
-    },
-    {
-      "src": "autobebe-192.png",
-      "type": "image/png",
-      "sizes": "192x192",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "autobebe-512.png",
-      "type": "image/png",
-      "sizes": "512x512",
-      "purpose": "any maskable"
-    }
+    { "src": "summit.svg", "sizes": "any", "type": "image/svg+xml" }
   ],
-  "start_url": ".",
+  "start_url": "/",
   "display": "standalone",
-  "theme_color": "#2470ef",
+  "theme_color": "#020817",
   "background_color": "#ffffff"
 }
