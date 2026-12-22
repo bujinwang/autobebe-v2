@@ -134,7 +134,8 @@
 .ab-form [role=alert] { color: #8b1932; margin: 0; }
 .ab-form p { margin: 0; }
 .ab-form .ab-btn { justify-self: start; }
-.ab-site .ab-email, .ab-stores a { color: var(--teal); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+ .ab-site .ab-email, .ab-site .ab-phone-link, .ab-stores a { color: var(--teal); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+ .ab-cta .ab-phone-link { color: var(--mint); }
 .ab-apps { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin: 3rem auto 2rem; }
 .ab-apps article { display: flex; gap: 1.2rem; justify-content: space-between; align-items: center; padding: 2.1rem; border-radius: 1rem; }
 .ab-apps h2 { font-size: 1.8rem; }

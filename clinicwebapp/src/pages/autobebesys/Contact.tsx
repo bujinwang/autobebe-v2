@@ -49,6 +49,7 @@ export default function Contact() {
           : 'Which task takes too long? Tell me what your team does today and what you’d like to change.'}</p>
         <p>I’m based in Edmonton, Alberta, and work with small and midsize businesses across Canada.</p>
         <p><a className="ab-email" href="mailto:bwang@autobebesys.com">bwang@autobebesys.com</a></p>
+        <p>Call or text: <a className="ab-phone-link" href="tel:+17802785588">780-278-5588</a></p>
         <p>For help with JoyTriage or AIBeautyLens, email <a className="ab-email" href="mailto:support@autobebesys.com">support@autobebesys.com</a>.</p>
       </div>
       {status === 'sent' ? (

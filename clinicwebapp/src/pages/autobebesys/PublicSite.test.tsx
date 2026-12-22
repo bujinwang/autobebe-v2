@@ -39,6 +39,7 @@ test('security reviews are published as evidence with a security enquiry link', 
   expect(screen.getByText('Client names and details that could identify the system are withheld. These notes describe my review work; they are not a client endorsement or a security certification.')).toBeVisible();
   expect(screen.getByText(/not a client endorsement or a security certification/)).toBeVisible();
   expect(screen.getByRole('link', { name: /Discuss a security review/ })).toHaveAttribute('href', '/contact?topic=security');
+  expect(screen.getByRole('link', { name: '780-278-5588' })).toHaveAttribute('href', 'tel:+17802785588');
   expect(screen.getByRole('region', { name: 'Read the rule. Then read the code.' })).toBeVisible();
   expect(screen.getByRole('region', { name: 'Can your system show where the rule is enforced?' })).toBeVisible();
 });
@@ -71,6 +72,7 @@ test('demo requests use the enquiry service and retain the draft on failed deliv
   send.mockResolvedValueOnce({ success: false, message: 'failed' })
       .mockResolvedValueOnce({ success: true, message: 'sent' });
   render(<MemoryRouter initialEntries={['/contact?topic=demo']}><Contact /></MemoryRouter>);
+  expect(screen.getByRole('link', { name: '780-278-5588' })).toHaveAttribute('href', 'tel:+17802785588');
   fireEvent.change(screen.getByLabelText('Name'), { target: { value: 'Sam' } });
   fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'sam@example.org' } });
   fireEvent.change(screen.getByLabelText('Message'), { target: { value: 'Product questions' } });
