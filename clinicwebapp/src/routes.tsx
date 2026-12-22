@@ -27,6 +27,7 @@ const ContactPage = React.lazy(() => import('./pages/autobebesys/Contact'));
 const PlatformsPage = React.lazy(() => import('./pages/autobebesys/Platforms'));
 const CareersPage = React.lazy(() => import('./pages/autobebesys/Careers'));
 const PrivacyPage = React.lazy(() => import('./pages/autobebesys/Privacy'));
+const SecurityWorkPage = React.lazy(() => import('./pages/autobebesys/SecurityWork'));
 
 // Loading component for Suspense fallback
 const LoadingFallback = () => (
@@ -94,6 +95,11 @@ const AppRoutes = () => {
         <Route path="/privacy" element={
           <PublicLayout>
             <PrivacyPage />
+          </PublicLayout>
+        } />
+        <Route path="/security" element={
+          <PublicLayout>
+            <SecurityWorkPage />
           </PublicLayout>
         } />
 

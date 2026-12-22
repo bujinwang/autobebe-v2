@@ -34,7 +34,7 @@ const safeguards = [
 export default function Home() {
   return (
     <>
-      <section className="ab-hero">
+      <section className="ab-hero" aria-labelledby="hero-title">
         <img className="ab-scene" src="/images/rockies.webp" fetchPriority="high" alt="" />
         <div className="ab-wrap">
           <div className="ab-kicker">
@@ -43,18 +43,18 @@ export default function Home() {
             </svg>
             Canadian AI consulting
           </div>
-          <h1>Enterprise AI,<br /><span>within reach.</span></h1>
+          <h1 id="hero-title">Enterprise AI,<br /><span>within reach.</span></h1>
           <p>AI strategy, migration and security for small and midsize Canadian businesses. Get hands-on help from a senior architect without big-firm fees.</p>
           <div className="ab-actions">
-            <Link className="ab-btn" to="/contact">Discuss your project <ArrowUpRight size={20} /></Link>
-            <Link className="ab-link" to="/#services">Explore services <ArrowDown size={18} /></Link>
+            <Link className="ab-btn" to="/contact">Discuss your project <ArrowUpRight size={20} aria-hidden="true" /></Link>
+            <Link className="ab-link" to="/#services">Explore services <ArrowDown size={18} aria-hidden="true" /></Link>
           </div>
         </div>
       </section>
 
-      <section id="services" tabIndex={-1} className="ab-wrap ab-section">
+      <section id="services" tabIndex={-1} className="ab-wrap ab-section" aria-labelledby="services-title">
         <div className="ab-label">Services</div>
-        <h2>How we can help</h2>
+        <h2 id="services-title">How we can help</h2>
         <div className="ab-services">
           {services.map(({ title, icon: Icon, summary, outcome }) => (
             <article key={title}>
@@ -70,14 +70,14 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="case-study" tabIndex={-1} className="ab-soft">
+      <section id="case-study" tabIndex={-1} className="ab-soft" aria-labelledby="case-study-title">
         <div className="ab-wrap ab-section ab-split">
           <div>
             <div className="ab-label">Case study &nbsp; / &nbsp; Health insurance</div>
-            <h2>Four minutes saved per claim</h2>
+            <h2 id="case-study-title">Four minutes saved per claim</h2>
             <p>Claims staff used to read each document and enter the details by hand. Bert built a workflow that reads the document, extracts key fields and prepares the claim for review.</p>
             <p>Staff still check the result. An audit trail records each step, so a reviewer can trace a decision back to the original claim.</p>
-            <Link className="ab-link" to="/blog">Plan your own pilot <ArrowRight size={18} /></Link>
+            <Link className="ab-link" to="/blog">Plan your own pilot <ArrowRight size={18} aria-hidden="true" /></Link>
           </div>
           <figure className="ab-chart">
             <figcaption>Processing time per claim</figcaption>
@@ -90,12 +90,16 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="security" tabIndex={-1} className="ab-wrap ab-section ab-split">
+      <section id="security" tabIndex={-1} className="ab-wrap ab-section ab-split" aria-labelledby="security-title">
         <div>
           <div className="ab-label">Security &amp; experience</div>
-          <h2>Keep control of your data</h2>
+          <h2 id="security-title">Keep control of your data</h2>
           <p>Founder Bert Wang designed identity and access controls for a platform serving over 500,000 members. His work with Zero Trust architecture in regulated industries shapes how we test every AI pilot.</p>
-          <Link className="ab-link" to="/about">Meet Bert Wang <ArrowRight size={18} /></Link>
+          <p>Recent security reviews for a Canadian software company cover access control, source-code review and escrow readiness. The notes are anonymous; client details are withheld.</p>
+          <div className="ab-links">
+            <Link className="ab-link" to="/security">Read the security work <ArrowRight size={18} aria-hidden="true" /></Link>
+            <Link className="ab-link" to="/about">Meet Bert Wang <ArrowRight size={18} aria-hidden="true" /></Link>
+          </div>
         </div>
         <div className="ab-checklist">
           {safeguards.map(([question, answer]) => (
@@ -108,13 +112,13 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="ab-cta">
+      <section className="ab-cta" aria-labelledby="cta-title">
         <div className="ab-wrap">
           <div>
-            <h2>What takes up your team’s time?</h2>
+            <h2 id="cta-title">What takes up your team’s time?</h2>
             <p>Bring one recurring task. We’ll discuss the cost, the risks and how to measure success before you commit to a rollout.</p>
           </div>
-          <Link className="ab-btn" to="/contact">Talk to Bert <ArrowUpRight size={20} /></Link>
+          <Link className="ab-btn" to="/contact">Talk to Bert <ArrowUpRight size={20} aria-hidden="true" /></Link>
         </div>
       </section>
     </>

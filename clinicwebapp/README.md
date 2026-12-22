@@ -8,6 +8,7 @@ The public website and the clinic portal share this React application. Run the c
 | --- | --- |
 | `/` | AI consulting services, claims case study and security approach |
 | `/about` and `/blog` | Founder experience and a first-pilot guide |
+| `/security` | Anonymised security review evidence and working method |
 | `/contact` and `/demo` | Enquiries and product demo requests |
 | `/platforms` | JoyTriage and AIBeautyLens downloads |
 | `/login` | Clinic staff sign-in |
@@ -48,4 +49,4 @@ fly config validate
 fly deploy --app autobebesys
 ```
 
-Check [the homepage](https://www.autobebesys.com/), [clinic sign-in](https://www.autobebesys.com/login) and [apps](https://www.autobebesys.com/platforms). Check the apex domain independently. A Cloudflare 525 response requires investigating the origin TLS connection and certificate before changing application routes. Keep the existing mail records and TLS verification settings in place.
+Check [the homepage](https://www.autobebesys.com/), [clinic sign-in](https://www.autobebesys.com/login), [apps](https://www.autobebesys.com/platforms) and [security work](https://www.autobebesys.com/security). Check the apex domain independently. A Cloudflare 525 response requires investigating the origin TLS connection and certificate before changing application routes. Keep the existing mail records and TLS verification settings in place.

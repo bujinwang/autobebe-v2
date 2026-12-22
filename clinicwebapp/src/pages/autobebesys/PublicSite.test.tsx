@@ -1,8 +1,10 @@
 import React from 'react';
-import { MemoryRouter } from 'react-router-dom';
+import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import LandingPage from '../LandingPage';
 import Contact from './Contact';
 import Platforms from './Platforms';
+import SecurityWork from './SecurityWork';
+import PublicLayout from '../../components/PublicLayout';
 import { fireEvent, render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import contactService from '../../services/contactService';
@@ -22,8 +24,28 @@ test('the public site leads with AI services and keeps clinic and product access
   expect(screen.getByText('AI security & governance')).toBeVisible();
   expect(screen.getByRole('link', { name: 'Our apps' })).toHaveAttribute('href', '/platforms');
   expect(screen.getAllByRole('link', { name: 'Clinic sign-in' })[0]).toHaveAttribute('href', '/login');
-  fireEvent.click(screen.getByRole('link', { name: 'Security' }));
-  expect(screen.getByText('Keep control of your data').closest('section')).toHaveFocus();
+  expect(screen.getByRole('link', { name: 'Security' })).toHaveAttribute('href', '/security');
+  expect(screen.getByRole('link', { name: 'Security work' })).toHaveAttribute('href', '/security');
+  expect(screen.getByRole('link', { name: /Read the security work/ })).toHaveAttribute('href', '/security');
+});
+
+test('security reviews are published as evidence with a security enquiry link', () => {
+  render(<MemoryRouter><SecurityWork /></MemoryRouter>);
+  expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Security work, in brief');
+  expect(screen.getByRole('heading', { name: 'Does the API enforce the rule the screen shows?' })).toBeVisible();
+  expect(screen.getByRole('heading', { name: 'Where can a request reach a query?' })).toBeVisible();
+  expect(screen.getByRole('heading', { name: 'Could a new team rebuild it from a clean checkout?' })).toBeVisible();
+  expect(screen.getByText('Three recent security reviews for a Canadian software company, published anonymously. Each sets out the question, what was reviewed and what the work found.')).toBeVisible();
+  expect(screen.getByText(/not a client endorsement or a security certification/)).toBeVisible();
+  expect(screen.getByRole('link', { name: /Discuss a security review/ })).toHaveAttribute('href', '/contact?topic=security');
+  expect(screen.getByRole('region', { name: 'Read the rule. Then read the code.' })).toBeVisible();
+  expect(screen.getByRole('region', { name: 'Can your system show where the rule is enforced?' })).toBeVisible();
+});
+
+test('the security page renders in the public layout and marks the nav item current', () => {
+  render(<MemoryRouter initialEntries={['/security']}><PublicLayout><SecurityWork /></PublicLayout></MemoryRouter>);
+  expect(screen.getByRole('link', { name: 'Security' })).toHaveAttribute('aria-current', 'location');
+  expect(document.title).toBe('Security work, in brief | Autobebe Systems');
 });
 
 test('menu supports dismissal by keyboard', () => {
@@ -59,4 +81,18 @@ test('demo requests use the enquiry service and retain the draft on failed deliv
   expect(screen.getByLabelText('Message')).toHaveValue('Product questions');
   fireEvent.click(screen.getByRole('button', { name: 'Send message' }));
   expect(await screen.findByRole('status')).toHaveTextContent('Message sent');
+});
+
+test('client-side navigation moves focus to the main content', () => {
+  render(
+    <MemoryRouter>
+      <Routes>
+        <Route path="/" element={<LandingPage />} />
+        <Route path="/security" element={<PublicLayout><SecurityWork /></PublicLayout>} />
+      </Routes>
+    </MemoryRouter>
+  );
+  fireEvent.click(screen.getByRole('link', { name: 'Security' }));
+  expect(screen.getByRole('heading', { name: 'Security work, in brief' })).toBeVisible();
+  expect(document.getElementById('main')).toHaveFocus();
 });
