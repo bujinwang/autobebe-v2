@@ -1,5 +1,5 @@
-import React, { Suspense } from 'react';
-import { Routes, Route, Navigate } from 'react-router-dom';
+import React, { Suspense, useEffect } from 'react';
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { Box, CircularProgress } from '@mui/material';
 import ProtectedRoute from './components/ProtectedRoute';
 import Layout from './components/Layout';
@@ -17,6 +17,7 @@ import NotFound from './pages/NotFound';
 import LandingPage from './pages/LandingPage';
 import ForgotPasswordPage from './pages/ForgotPasswordPage';
 import ResetPasswordPage from './pages/ResetPasswordPage';
+import { applySeo } from './seo/seo';
 
 // Create new components for autobebesys pages with Suspense for code splitting
 const BlogPage = React.lazy(() => import('./pages/autobebesys/Blog'));
@@ -42,6 +43,12 @@ const LoadingFallback = () => (
 );
 
 const AppRoutes = () => {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    applySeo(pathname);
+  }, [pathname]);
+
   return (
     <Suspense fallback={<LoadingFallback />}>
       <Routes>
@@ -166,7 +173,7 @@ const AppRoutes = () => {
         } />
 
         {/* 404 Route */}
-        <Route path="*" element={<NotFound />} />
+        <Route path="*" element={<PublicLayout><NotFound /></PublicLayout>} />
       </Routes>
     </Suspense>
   );

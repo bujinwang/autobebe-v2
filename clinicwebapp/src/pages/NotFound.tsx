@@ -1,42 +1,17 @@
 import React from 'react';
-import { Box, Typography, Button, Container } from '@mui/material';
-import { useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
+import { ArrowRight } from 'react-feather';
 
-const NotFound: React.FC = () => {
-  const navigate = useNavigate();
-
+export default function NotFound() {
   return (
-    <Container maxWidth="sm">
-      <Box
-        sx={{
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          justifyContent: 'center',
-          minHeight: '100vh',
-          textAlign: 'center',
-        }}
-      >
-        <Typography variant="h1" component="h1" gutterBottom>
-          404
-        </Typography>
-        <Typography variant="h5" component="h2" gutterBottom>
-          Page Not Found
-        </Typography>
-        <Typography variant="body1" color="text.secondary" paragraph>
-          The page you are looking for does not exist or has been moved.
-        </Typography>
-        <Button 
-          variant="contained" 
-          color="primary" 
-          onClick={() => navigate('/appointments')}
-          sx={{ mt: 2 }}
-        >
-          Go to Appointments
-        </Button>
-      </Box>
-    </Container>
+    <section className="ab-wrap ab-section ab-guide" aria-labelledby="not-found-title">
+      <div className="ab-label">404 · Page not found</div>
+      <h1 id="not-found-title">This page is not here.</h1>
+      <p className="ab-lede">The page you requested does not exist or has moved.</p>
+      <div className="ab-links">
+        <Link className="ab-link" to="/">Back to the home page <ArrowRight size={18} aria-hidden="true" /></Link>
+        <Link className="ab-link" to="/contact">Talk to Bert <ArrowRight size={18} aria-hidden="true" /></Link>
+      </div>
+    </section>
   );
-};
-
-export default NotFound;
+}

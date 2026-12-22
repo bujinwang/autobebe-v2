@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigationType } from 'react-router-dom';
 import { ArrowUpRight, Menu, X } from 'react-feather';
 import '../styles/consulting.css';
+import { applySeo } from '../seo/seo';
 
 const links = [
   ['Services', '/#services'],
@@ -10,16 +11,6 @@ const links = [
   ['About', '/about'],
 ];
 
-const titles: Record<string, string> = {
-  '/': 'Enterprise AI Consulting & Migration in Canada',
-  '/contact': 'Contact Bert Wang',
-  '/about': 'About Bert Wang',
-  '/security': 'Security work, in brief',
-  '/platforms': 'JoyTriage & AIBeautyLens',
-  '/privacy': 'Privacy Policy',
-  '/blog': 'Planning your first AI pilot',
-  '/careers': 'Working with Autobebe',
-};
 let lastPathname: string | null = null;
 
 function Brand() {
@@ -40,8 +31,7 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
 
   useEffect(() => {
     setOpen(false);
-    const original = document.title;
-    document.title = (titles[pathname] || 'AI Consulting') + ' | Autobebe Systems';
+    applySeo(pathname);
     const pathChanged = lastPathname !== null && lastPathname !== pathname;
     const target = hash && document.getElementById(hash.slice(1));
     if (target) {
@@ -52,7 +42,6 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
       if (navigationType !== 'POP' || pathChanged) main.current?.focus({ preventScroll: true });
     }
     lastPathname = pathname;
-    return () => { document.title = original; };
   }, [pathname, hash, key, navigationType]);
 
   return (

@@ -29,11 +29,27 @@ The development server uses port 3001 by default. Set `REACT_APP_API_URL` in an 
 
 ```sh
 npm test -- --watchAll=false --runInBand
+npm run test:server
+npx tsc --noEmit
 npm run build
 PORT=8080 npm run serve
 ```
 
 Open [the local build](http://localhost:8080). Test the navigation, product links, demo topic, the clinic sign-in page and a direct visit to a protected route while signed out. The automated tests mock the enquiry service. Submitting a form against the production API sends real email.
+
+## Search metadata and indexing
+
+Page titles, descriptions and social preview copy live in `src/seo/siteMeta.json`; `src/seo/seo.ts` applies them during client-side navigation. In production `server-seo.js` injects the title, description, canonical URL, robots directive, Open Graph/Twitter tags and JSON-LD into the HTML for each route before it is sent. It also gives unknown routes a real 404 and redirects legacy URLs. Keep the `seo-placeholder` meta tag in `public/index.html`; the server replaces it.
+
+Public pages are indexable. Clinic portal paths are noindex and are not listed in `public/sitemap.xml`. When adding a public route, update `siteMeta.json`, `sitemap.xml` and the client route definitions together, then rebuild and check:
+
+```sh
+curl -s https://www.autobebesys.com/security | sed -n '1,35p'
+curl -sI https://www.autobebesys.com/this-page-does-not-exist
+curl -s https://www.autobebesys.com/sitemap.xml
+```
+
+The apex hostname also needs a Fly-issued certificate before it can serve the site. A Cloudflare 525 is an origin TLS problem, not an application route problem.
 
 ## Hosting and release
 

@@ -1,0 +1,69 @@
+{
+  "siteUrl": "https://www.autobebesys.com",
+  "siteName": "Autobebe Systems",
+  "locale": "en_CA",
+  "language": "en-CA",
+  "defaultImage": {
+    "path": "/images/rockies.webp",
+    "width": 1942,
+    "height": 809,
+    "alt": "A blue mountain ridge above a dotted teal data landscape"
+  },
+  "pages": {
+    "/": {
+      "title": "Enterprise AI consulting in Edmonton | Autobebe Systems",
+      "description": "Edmonton AI consulting for small and midsize Canadian businesses: AI strategy, practical pilots, workflow automation, migration and security.",
+      "shareTitle": "Enterprise AI consulting for Canadian businesses | Autobebe Systems",
+      "shareDescription": "Work directly with Bert Wang on AI strategy, practical pilots, migration, workflow automation and security."
+    },
+    "/about": {
+      "title": "About Bert Wang | Autobebe Systems",
+      "description": "Meet Bert Wang, an Edmonton solution architect and former CTO who helps smaller Canadian businesses plan, pilot and integrate AI safely.",
+      "schemaType": "AboutPage"
+    },
+    "/security": {
+      "title": "Security work, in brief | Autobebe Systems",
+      "description": "Anonymised notes from recent security reviews covering access control, source-code review and source-code escrow, plus Bert Wang's review method.",
+      "schemaType": "CollectionPage"
+    },
+    "/platforms": {
+      "title": "JoyTriage & AIBeautyLens | Autobebe Systems",
+      "description": "Meet Autobebe's clinical AI apps: JoyTriage for patient intake and symptom summaries, and AIBeautyLens for AI-assisted aesthetic skin analysis.",
+      "schemaType": "CollectionPage"
+    },
+    "/blog": {
+      "title": "Is a first AI project worth the cost? | Autobebe Systems",
+      "description": "A practical guide to a first AI project: measure the work, limit the pilot, check what the system misses and decide whether the numbers justify rollout."
+    },
+    "/careers": {
+      "title": "Working with Autobebe | Autobebe Systems",
+      "description": "Autobebe Systems is an independent Edmonton AI consultancy. Tell Bert Wang about your experience in AI, software integration or security."
+    },
+    "/privacy": {
+      "title": "Privacy Policy | Autobebe Systems",
+      "description": "How Autobebe Systems collects, uses, protects and manages personal information for its website, consulting services and clinic applications."
+    },
+    "/contact": {
+      "title": "Contact Bert Wang | Autobebe Systems",
+      "description": "Talk to Bert Wang about AI strategy, a pilot, enterprise migration, AI security or a product demo. Call or text 780-278-5588, or send an email.",
+      "schemaType": "ContactPage"
+    }
+  },
+  "privatePages": {
+    "/login": "Clinic sign-in | Autobebe Systems",
+    "/forgot-password": "Reset your password | Autobebe Systems",
+    "/reset-password": "Choose a new password | Autobebe Systems"
+  },
+  "notFound": {
+    "title": "Page not found | Autobebe Systems",
+    "description": "The page you requested does not exist or has moved. Explore Autobebe Systems' AI consulting services."
+  },
+  "redirects": {
+    "/demo": "/contact?topic=demo",
+    "/joytriage": "/platforms",
+    "/aibeautylens": "/platforms",
+    "/joytriage/signup": "/platforms",
+    "/aibeautylens/signup": "/platforms",
+    "/index.html": "/"
+  }
+}
