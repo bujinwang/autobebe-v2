@@ -22,8 +22,9 @@ WORKDIR /app
 COPY package*.json ./
 RUN npm install --legacy-peer-deps --production
 
-# Copy the server.js file
-COPY server.js ./
+# Copy the server and the SEO head builder it requires at runtime
+COPY server.js server-seo.js ./
+COPY src/seo/siteMeta.json ./src/seo/siteMeta.json
 
 # Copy build files from the build stage
 COPY --from=build /app/build ./build
@@ -36,4 +37,4 @@ ENV PORT=8080
 EXPOSE 8080
 
 # Run the server
-CMD ["node", "server.js"] 
+CMD ["node", "server.js"]
