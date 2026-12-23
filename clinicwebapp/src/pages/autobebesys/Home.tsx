@@ -2,6 +2,8 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowDown, ArrowRight, ArrowUpRight, Check, Compass, Cpu, Layers, Shield } from 'react-feather';
 
+const HeroScene = React.lazy(() => import('./HeroScene'));
+
 const services = [
   {
     title: 'AI strategy', icon: Compass,
@@ -32,10 +34,23 @@ const safeguards = [
 ];
 
 export default function Home() {
+  const [showHeroScene, setShowHeroScene] = React.useState(false);
+
+  React.useEffect(() => {
+    if (process.env.NODE_ENV === 'test') return;
+    const timer = window.setTimeout(() => setShowHeroScene(true), 450);
+    return () => window.clearTimeout(timer);
+  }, []);
+
   return (
     <>
       <section className="ab-hero" aria-labelledby="hero-title">
         <img className="ab-scene" src="/images/rockies.webp" fetchPriority="high" alt="" />
+        {showHeroScene && (
+          <React.Suspense fallback={null}>
+            <HeroScene />
+          </React.Suspense>
+        )}
         <div className="ab-wrap">
           <div className="ab-kicker">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">

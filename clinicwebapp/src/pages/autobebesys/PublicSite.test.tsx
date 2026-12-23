@@ -19,8 +19,9 @@ beforeEach(() => {
 });
 
 test('the public site leads with AI services and keeps clinic and product access', () => {
-  render(<MemoryRouter><LandingPage /></MemoryRouter>);
+  const { container } = render(<MemoryRouter><LandingPage /></MemoryRouter>);
   expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Enterprise AI');
+  expect(container.querySelector('img.ab-scene')).toHaveAttribute('src', '/images/rockies.webp');
   expect(screen.getByText('AI security & governance')).toBeVisible();
   expect(screen.getByRole('link', { name: 'Our apps' })).toHaveAttribute('href', '/platforms');
   expect(screen.getAllByRole('link', { name: 'Clinic sign-in' })[0]).toHaveAttribute('href', '/login');

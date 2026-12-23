@@ -16,6 +16,8 @@ The public website and the clinic portal share this React application. Run the c
 
 The marketing components are in `src/pages/autobebesys/`, with the common navigation in `src/components/PublicLayout.tsx` and styles in `src/styles/consulting.css`. The clinic portal retains its own authenticated routes. Enquiries go through the existing backend endpoint `POST /api/support/message` to the support mailbox. The direct email link goes to Bert.
 
+The homepage hero is progressively enhanced by `src/pages/autobebesys/HeroScene.tsx`, a lazy-loaded Three.js layer sampled from `public/images/rockies.webp`. The original image remains in the markup as the fallback for no WebGL and `prefers-reduced-motion: reduce`; the scene also pauses offscreen or in a hidden tab.
+
 ## Local development
 
 ```sh
