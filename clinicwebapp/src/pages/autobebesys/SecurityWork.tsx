@@ -156,7 +156,7 @@ export default function SecurityWork() {
           <div>
             <h2 id="security-cta-title">Can your system show where the rule is enforced?</h2>
             <p>Bring one access rule or one workflow. I’ll trace it from the screen to the data and set out what the conclusion is based on.</p>
-            <p>Prefer to talk? Call or text <a className="ab-phone-link" href="tel:+17802785588">780-278-5588</a>.</p>
+            <p>Prefer to talk? Call or text <a className="ab-phone-link" href="tel:+17802785588">780-278-5588</a>, or email <a className="ab-email" href="mailto:bert@autobebesys.com">bert@autobebesys.com</a>.</p>
           </div>
           <Link className="ab-btn" to="/contact?topic=security">Discuss a security review <ArrowUpRight size={20} aria-hidden="true" /></Link>
         </div>
