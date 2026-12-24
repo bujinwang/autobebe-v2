@@ -45,4 +45,4 @@ async function run() {
   await ctx.watch();
   require('./server').listen(Number(process.env.PORT || env.PORT || 3001), '127.0.0.1');
 }
-run().catch(() => { process.exitCode = 1; });
+run().catch(error => { console.error(error.message); process.exitCode = 1; });

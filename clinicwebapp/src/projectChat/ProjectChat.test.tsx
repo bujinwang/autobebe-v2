@@ -101,3 +101,34 @@ test('professional experience and pilot ideas are separate', () => {
   expect(localReply('Has Bert worked on integrations?', []).answer).toContain('Saskatchewan Blue Cross');
   expect(localReply('Can we search SharePoint?', []).answer).toContain('approved folder');
 });
+
+test('a failed follow-up keeps the case study context and lets the visitor resume AI', async () => {
+  const reply = { topic: 'claims', answer: 'Five minutes to one.', refer: false, brief: '' };
+  network.mockResolvedValueOnce(mockResponse({ enabled: true }))
+    .mockResolvedValueOnce(mockResponse(reply)).mockResolvedValueOnce({ok: false, status: 503})
+    .mockResolvedValueOnce(mockResponse({ ...reply, answer: 'Staff reviewed each claim.' }));
+  openChat();
+  fireEvent.click(await screen.findByText('Start DeepSeek chat'));
+  const askQuestion = (value: string) => {
+    fireEvent.change(screen.getByLabelText('Project question'), { target: {value} });
+    fireEvent.click(screen.getByLabelText('Send question'));
+  };
+  askQuestion('Tell me about the claims case study');
+  await screen.findByText(reply.answer);
+  askQuestion('How many minutes did that save per claim?');
+  expect(await screen.findByText(/saved four minutes/)).toBeVisible();
+  fireEvent.click(screen.getByText(/Resume DeepSeek/));
+  expect(network).toHaveBeenCalledTimes(3);
+  askQuestion('Who reviewed it?');
+  expect(await screen.findByText('Staff reviewed each claim.')).toBeVisible();
+  expect(JSON.parse(network.mock.calls[3][1].body).history).toHaveLength(2);
+  expect(send).not.toHaveBeenCalled();
+});
+
+test('named employers override generic words and handoffs omit unrelated questions', () => {
+  const first = localReply('Was Bert CTO at TimeSolv?', []);
+  expect(first.answer).toContain('QuickBooks');
+  const second = localReply('What claims did he migrate at Alberta Blue Cross?', [first]);
+  expect(second.answer).toContain('historical claims');
+  expect(localReply('I want to talk to Bert', [first, second]).brief).toBe('');
+});

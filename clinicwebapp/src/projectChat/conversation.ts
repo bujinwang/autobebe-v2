@@ -34,7 +34,9 @@ function hours(text: string) {
 export function localReply(question: string, turns: Turn[]): Turn {
   const previous = turns[turns.length - 1];
   const reason = referral(question);
-  const topic = matches.find(([, re]) => re.test(question))?.[0] || previous?.topic || 'strategy';
+  const namedTopic = /blue cross/i.test(question) ? 'integration' :
+    /timesolv/i.test(question) ? 'billing' : /degrees?|university|education|tsinghua/i.test(question) ? 'experience' : null;
+  const topic = namedTopic || matches.find(([, re]) => re.test(question))?.[0] || previous?.topic || 'strategy';
   const card = knowledge[topic];
   const prior = turns.filter(t => t.topic === topic && !t.refer);
   const calculation = hours(question) || hours([question, prior[prior.length - 1]?.question].join(' '));
@@ -42,8 +44,12 @@ export function localReply(question: string, turns: Turn[]): Turn {
   let answer: string;
   if (reason) answer = reason;
   else if (calculation && /\d/.test(question)) answer = calculation + ' What error or exception would still need a person to check?';
-  else if (about || !prior.length) {
-    const includeExperience = about || ['products', 'experience', 'security', 'claims', 'integration', 'architecture', 'health'].includes(topic);
+  else if (topic === 'claims' && /minutes?|time (?:did|saved)|how (?:much|long)|faster|before.and.after/i.test(question)) {
+    answer = 'The team saved four minutes per claim, from five minutes to one. Staff still reviewed the extracted fields and kept an audit trail. That result was specific to this workflow.';
+  } else if (topic === 'claims' && /client|company|who was|named/i.test(question)) {
+    answer = 'The claims case study does not name the client. ' + card.experience;
+  } else if (namedTopic || about || !prior.length) {
+    const includeExperience = namedTopic || about || ['products', 'experience', 'security', 'claims', 'integration', 'architecture', 'health'].includes(topic);
     answer = [includeExperience && card.experience, !about && card.pilot, card.question].filter(Boolean).join('\n\n');
   } else if (prior.length === 1) {
     answer = card.pilot + '\n\nHow many items do you handle, and how long does each take? For example, “300 invoices per month, 5 minutes each”.';
@@ -53,8 +59,9 @@ export function localReply(question: string, turns: Turn[]): Turn {
   } else {
     answer = 'The guide covers common project patterns. For a recommendation based on your systems, review your project brief and add any constraints Bert should consider.';
   }
-  const brief = reason && previous?.brief ? previous.brief + '\n' + question :
-    turns.map(t => t.question).concat(question).slice(-5).join('\n');
+  // Keep the handoff scoped to visitor-provided project details, never the full transcript.
+  const brief = reason ? (previous?.brief || '') :
+    about || namedTopic ? '' : [prior[prior.length - 1]?.brief, question].filter(Boolean).join('\n');
   return { question, answer, topic, brief: brief.slice(0, 2500), refer: !!reason || prior.length >= 3, via: reason ? 'Autobebe' : 'Guide' };
 }
 

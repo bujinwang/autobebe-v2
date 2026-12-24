@@ -155,6 +155,11 @@ export default function ProjectChat() {
                 })}
                 {busy && <div className="pc-by" role="status">Thinking…</div>}
               </div>
+              {fallback && <div className="pc-notice" role="status">
+                AI unavailable. The local guide is answering on this device.
+                <button type="button" className="pc-text" disabled={busy}
+                  onClick={() => { setFallback(false); setMode('ai'); }}>Resume DeepSeek for my next question</button>
+              </div>}
               {last?.refer && !busy && <button type="button" className="pc-action" onClick={handoff}>Review a brief for Bert <ArrowRight size={17} /></button>}
             </div>
             {chatting && <form className="pc-compose" onSubmit={e => { e.preventDefault(); send(text); }}>
@@ -172,7 +177,7 @@ export default function ProjectChat() {
                 <button type="submit" aria-label="Send question" disabled={busy || !text.trim()}><ArrowUp size={18} /></button>
               </div>
               <small>{mode === 'ai' ? 'DeepSeek processes this chat. Keep it non-confidential.' :
-                (fallback ? 'AI unavailable. ' : '') + 'Guide replies use this site’s examples on your device.'}</small>
+                'Guide replies use this site’s examples on your device.'}</small>
             </form>}
             <div className="pc-bottom">
               <button className="pc-text" type="button" onClick={handoff} disabled={busy}><User size={15} /> Ask Bert directly</button>

@@ -2,4 +2,6 @@ node_modules
 build
 .git
 *.log
-.env*.local
+.env*
+!.env.production
+coverage
