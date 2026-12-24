@@ -1,5 +1,6 @@
 import express from 'express';
 import cors from 'cors';
+import crypto from 'crypto';
 import swaggerUi from 'swagger-ui-express';
 import swaggerSpec from './config/swagger';
 import config from './config';
@@ -62,6 +63,36 @@ app.use(cors(corsOptions));
 
 // Middleware to parse JSON bodies
 app.use(express.json());
+
+// Require the Cloudflare-injected origin secret when configured. The Fly
+// hostname is publicly reachable and bypasses Cloudflare, so this ensures
+// only requests that passed through the edge can reach the API. Health
+// probes are exempt so Fly checks and monitors keep working.
+const originSecret = process.env.ORIGIN_SECRET;
+if (originSecret) {
+  const expectedSecret = Buffer.from(originSecret);
+  app.use((req, res, next) => {
+    if (req.path === '/health' || req.path === '/api/health') {
+      return next();
+    }
+
+    const providedSecret = req.header('x-origin-secret');
+    if (typeof providedSecret !== 'string') {
+      return res.status(403).json({ error: 'Forbidden' });
+    }
+
+    const providedBuffer = Buffer.from(providedSecret);
+    const isValid =
+      providedBuffer.length === expectedSecret.length &&
+      crypto.timingSafeEqual(providedBuffer, expectedSecret);
+
+    if (!isValid) {
+      return res.status(403).json({ error: 'Forbidden' });
+    }
+
+    return next();
+  });
+}
 
 // Swagger documentation (development only)
 if (config.nodeEnv !== 'production') {
