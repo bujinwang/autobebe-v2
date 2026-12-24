@@ -17,14 +17,23 @@ const escapeHtml = (value: string): string =>
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
 
-const mailjet = Mailjet.apiConnect(
-  process.env.MJ_APIKEY_PUBLIC || '',
-  process.env.MJ_APIKEY_PRIVATE || ''
-);
+let mailjetClient: ReturnType<typeof Mailjet.apiConnect> | undefined;
+
+const getMailjetClient = () => {
+  const publicKey = process.env.MJ_APIKEY_PUBLIC;
+  const privateKey = process.env.MJ_APIKEY_PRIVATE;
+  if (!publicKey || !privateKey) {
+    throw new Error('Mailjet credentials are not configured');
+  }
+  if (!mailjetClient) {
+    mailjetClient = Mailjet.apiConnect(publicKey, privateKey);
+  }
+  return mailjetClient;
+};
 
 export const sendEmail = async (options: EmailOptions): Promise<boolean> => {
   try {
-    const response = await mailjet.post('send', { version: 'v3.1' }).request({
+    const response = await getMailjetClient().post('send', { version: 'v3.1' }).request({
       Messages: [
         {
           From: {
