@@ -1,36 +1,22 @@
-# Use Node.js 18 as the base image
-FROM node:18-alpine
-
-# Set working directory
+FROM node:22-alpine AS base
 WORKDIR /app
+RUN apk add --no-cache openssl libc6-compat
+COPY package.json package-lock.json ./
 
-# Install OpenSSL and other dependencies required by Prisma
-RUN apk add --no-cache openssl openssl-dev musl-dev libc6-compat
+FROM base AS build
+RUN npm ci --ignore-scripts --no-fund --no-audit
+COPY prisma/schema.prisma prisma/schema.prisma
+RUN ./node_modules/.bin/prisma generate
+COPY tsconfig.json ./
+COPY src ./src
+COPY tests/mail.test.cjs tests/mail.test.cjs
+RUN npm run build && node --test tests/mail.test.cjs
 
-# Copy package files
-COPY package*.json ./
-
-# Install dependencies
-RUN npm install
-
-# Copy Prisma schema
-COPY prisma ./prisma/
-
-# Copy environment file for Docker
-COPY .env.docker ./.env
-
-# Copy source code
-COPY . .
-
-# Build TypeScript code
-RUN npm run build
-
-# Expose the port the app runs on
+FROM base AS runtime
+ENV NODE_ENV=production PORT=8080
+RUN npm ci --omit=dev --ignore-scripts --no-fund --no-audit && npm cache clean --force
+COPY --from=build /app/node_modules/.prisma ./node_modules/.prisma
+COPY --from=build /app/dist ./dist
+USER node
 EXPOSE 8080
-
-# Set environment variables
-ENV NODE_ENV=production
-ENV PORT=8080
-
-# Run Prisma generate, migrations, and start the app
-CMD npx prisma generate && npx prisma migrate deploy && node dist/index.js 
+CMD ["node", "dist/index.js"]

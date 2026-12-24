@@ -85,7 +85,7 @@ If you see "PostgreSQL database at localhost:5432" in your logs:
 2. For production, ensure your `DATABASE_URL` is correctly set via Fly.io secrets.
 3. You can check current database settings with:
    ```bash
-   fly ssh console -a autobebe-backend -C 'printenv | grep DATABASE'
+   fly secrets list --app autobebe-backend
    ```
 
 ### Setting Secrets
@@ -109,6 +109,14 @@ fly secrets list --app autobebe-backend
 
 The PostgreSQL-related secrets (like those seen in `autobebe-db` secrets) are managed automatically by Fly.io and don't need to be manually set in your application.
 
+### Runtime configuration and mail
+
+The production Docker build uses only tracked source, the lockfile and the Prisma schema. Provide settings through Fly at runtime. Keep local environment files out of the build. The container starts the API without running database migrations. Handle any approved schema migrations separately before releasing code that needs them.
+
+The public website posts reviewed project briefs to the support endpoint through https://api.autobebesys.com. Keep the Cloudflare origin check enabled. Set both Mailjet keys together using the Fly secret import command with filtered standard input. Verify sender authorization for the business address first. Do not paste keys into command arguments, issue reports or Git.
+
+Run `npm run build && node --test tests/mail.test.cjs` after generating the Prisma client. The mail tests use a mock provider. A successful API response means Mailjet accepted a message. Inbox receipt requires a separate delivery check. After an ambiguous failure check the inbox before resending.
+
 ### Deploying the App
 
 1. Deploy your application:
@@ -130,7 +138,7 @@ The PostgreSQL-related secrets (like those seen in `autobebe-db` secrets) are ma
 
 Once deployed, your app will be accessible at:
 ```
-https://autobebe-backend.fly.dev
+https://api.autobebesys.com
 ```
 
 ## Environment Variables
@@ -145,6 +153,9 @@ https://autobebe-backend.fly.dev
 | MEDICAL_AI_API_KEY | API key for medical AI service | Yes |
 | MEDICAL_AI_URL | URL for medical AI service | Yes |
 | PORT | Port for the server (default: 8080) | No |
+| ORIGIN_SECRET | Cloudflare origin validation | Production |
+| MJ_APIKEY_PUBLIC | Mailjet public key | Mail |
+| MJ_APIKEY_PRIVATE | Mailjet private key | Mail |
 | ALLOWED_ORIGINS | CORS allowed origins | No |
 
 ## Environment Setup

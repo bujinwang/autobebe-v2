@@ -19,11 +19,13 @@ const escapeHtml = (value: string): string =>
 
 let mailjetClient: ReturnType<typeof Mailjet.apiConnect> | undefined;
 
+const missingCredentials = new Error('Mailjet credentials are not configured');
+
 const getMailjetClient = () => {
   const publicKey = process.env.MJ_APIKEY_PUBLIC;
   const privateKey = process.env.MJ_APIKEY_PRIVATE;
   if (!publicKey || !privateKey) {
-    throw new Error('Mailjet credentials are not configured');
+    throw missingCredentials;
   }
   if (!mailjetClient) {
     mailjetClient = Mailjet.apiConnect(publicKey, privateKey);
@@ -60,14 +62,19 @@ export const sendEmail = async (options: EmailOptions): Promise<boolean> => {
       ]
     });
     const message = (response as any)?.body?.Messages?.[0];
-    if (message && message.Status && message.Status !== 'success') {
-      console.error('Email sending error:', message.Status, message.ErrorMessage || '');
-      throw new Error('Failed to send email');
-    }
-    return true;
+    if (message?.Status === 'success') return true;
+    // A missing status is ambiguous. Do not retry automatically or report success.
+    console.error('Mailjet did not confirm acceptance');
+    return false;
   } catch (error) {
-    console.error('Email sending error:', error);
-    throw new Error('Failed to send email');
+    // The SDK attaches auth, headers, message data and response bodies to errors.
+    // Only report our own categories and a numeric HTTP status.
+    const status = (error as { statusCode?: unknown } | null)?.statusCode;
+    if (error === missingCredentials) console.error('Mailjet credentials are not configured');
+    else if (typeof status === 'number' && Number.isInteger(status) && status >= 400 && status <= 599) {
+      console.error('Mailjet HTTP error', status);
+    } else console.error('Mailjet request failed');
+    return false;
   }
 };
 
@@ -85,8 +92,8 @@ async function sendRegistrationEmail(to: string, name: string, verificationToken
         <p>Thank you for registering with AutoBebe. Please verify your email by clicking the following link: ${verificationUrl}</p>
       `
     });
-  } catch (error) {
-    console.error('Failed to send registration email:', error);
+  } catch {
+    console.error('Failed to send registration email');
     return false;
   }
 }
@@ -107,8 +114,8 @@ async function sendPasswordResetEmail(to: string, name: string, resetToken: stri
         </a>
       `
     });
-  } catch (error) {
-    console.error('Failed to send password reset email:', error);
+  } catch {
+    console.error('Failed to send password reset email');
     return false;
   }
 }
@@ -127,8 +134,8 @@ async function send2FACode(to: string, name: string, code: string): Promise<bool
         <p>If you didn't request this code, please ignore this email.</p>
       `
     });
-  } catch (error) {
-    console.error('Failed to send 2FA code:', error);
+  } catch {
+    console.error('Failed to send 2FA code');
     return false;
   }
 }
@@ -153,8 +160,8 @@ async function sendSupportMessage(from: { name: string; email: string }, subject
         </div>
       `
     });
-  } catch (error) {
-    console.error('Failed to send support message:', error);
+  } catch {
+    console.error('Failed to send support message');
     return false;
   }
 }
@@ -164,4 +171,4 @@ export const emailService = {
   sendPasswordResetEmail,
   send2FACode,
   sendSupportMessage,
-}; 
+};
