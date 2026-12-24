@@ -28,10 +28,22 @@ const Privacy: React.FC = () => {
           Privacy Policy
         </Typography>
         <Typography variant="subtitle1" color="text.secondary" paragraph>
-          Last Updated: March 24, 2025
+          Last updated December 23, 2026
         </Typography>
 
         <StyledPaper elevation={0}>
+          <SectionTitle variant="h5">
+            Project assistant
+          </SectionTitle>
+          <Typography variant="body1" paragraph>
+            The local guide runs in your browser. If you choose DeepSeek chat, our website sends your question and up to four recent exchanges to DeepSeek to answer and draft a project brief. Processing may occur outside Canada. Please leave out personal information, client or patient records, passwords and confidential business details.
+          </Typography>
+          <Typography variant="body1" paragraph>
+            The website keeps this chat in page memory. Close hides the conversation. Clear and start over removes it from the page. The assistant server uses temporary request counters to limit abuse and does not save transcripts. Clearing the page cannot retract information already sent to DeepSeek.
+          </Typography>
+          <Typography variant="body1" paragraph>
+            If you choose to contact Bert, review the brief first. The form sends your name, reply email and edited brief through our email service when you submit it. We use these details to respond to your enquiry. The form does not send your contact fields to DeepSeek.
+          </Typography>
           <SectionTitle variant="h5">
             1. Introduction
           </SectionTitle>

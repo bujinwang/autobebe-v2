@@ -1,0 +1,79 @@
+{
+  "experience": {
+    "title": "Bert’s background",
+    "href": "/about",
+    "experience": "Bert Wang is Autobebe’s Edmonton-based founder, a solution architect and former CTO with over 30 years in software. He built a claims workflow with human review, helped modernize insurance systems and led engineering for TimeSolv’s legal billing software. He holds master’s degrees in pattern recognition and intelligent systems from Tsinghua University and petroleum engineering from the University of Alberta.",
+    "pilot": "Bert works directly with Canadian small and midsize teams. You can agree on one stage and its budget, then decide whether to continue or have your team take over.",
+    "question": "What would you like your team to do more easily?"
+  },
+  "strategy": {
+    "title": "Choosing a first pilot",
+    "href": "/blog",
+    "experience": "Autobebe helps Canadian businesses compare AI opportunities, pilot one workflow, and decide whether a wider rollout makes financial sense.",
+    "pilot": "Pick one repetitive task with a clear owner. Time a small sample, including corrections. Compare that with a human-reviewed trial and count licence, setup, training and support costs before expanding.",
+    "question": "Which task takes the most staff time each week?"
+  },
+  "claims": {
+    "title": "Insurance case study",
+    "href": "/#case-study",
+    "experience": "In one health insurance workflow Bert built, software read claims and prepared fields for a person to review. Handling time fell from five minutes to one per claim. The team kept an audit trail. That result was specific to that workflow.",
+    "pilot": "A similar pilot could use fictional documents, compare extracted fields with a human baseline, and route uncertain entries to a reviewer.",
+    "question": "Which part takes longer today, entering data or checking exceptions?"
+  },
+  "integration": {
+    "title": "Integration and migration",
+    "href": "/about",
+    "experience": "Bert helped modernize mainframe applications at Saskatchewan Blue Cross and designed integrations across eight systems. At Alberta Blue Cross he worked on benefits, billing and historical claims migration.",
+    "pilot": "Start with one read-only connection to the existing system. Run the new workflow alongside the old one, compare results and plan how to switch back before enabling writes.",
+    "question": "Which system holds the authoritative record?"
+  },
+  "security": {
+    "title": "Security work",
+    "href": "/security",
+    "experience": "Bert designed identity and access controls for a platform serving over 500,000 members. His work includes Zero Trust, role and attribute rules, API and source-code reviews, escrow readiness, privacy fixes, post-attack recovery and DDoS response.",
+    "pilot": "Map where the data travels, which roles can see it and which actions need approval. Use fictional records to check that restricted information stays restricted. Review retention and hosting requirements before choosing a provider.",
+    "question": "What information has to stay inside your organization?"
+  },
+  "billing": {
+    "title": "Billing and payment experience",
+    "href": "/about",
+    "experience": "As CTO and software architect at TimeSolv, Bert led engineering for legal billing software and worked on secure access and integrations with QuickBooks, Stripe and Office 365.",
+    "pilot": "For invoice entry, try sample PDFs with several layouts and duplicates. Compare vendor, tax and total with the originals. Have staff review exceptions and keep payment approval manual.",
+    "question": "Where do invoices arrive, and where do staff enter them?"
+  },
+  "search": {
+    "title": "Access and security",
+    "href": "/security",
+    "experience": "Bert has designed identity governance and access controls and reviewed whether permissions are enforced by the underlying services.",
+    "pilot": "For internal search, start with one approved folder and two staff roles. Require answers to cite the source. Check that restricted documents never appear in answers for the other role, and that the assistant admits when the folder has no answer.",
+    "question": "Where does your team keep the documents it searches most?"
+  },
+  "operations": {
+    "title": "AI pilots and automation",
+    "href": "/#services",
+    "experience": "Autobebe offers workflow automation and integration with existing business software.",
+    "pilot": "For a busy inbox, a pilot could sort sample requests, identify missing information and draft a reply. A staff member would approve each reply. Compare correction rates and handling time before letting the system take on more work.",
+    "question": "Which requests follow the same steps every time?"
+  },
+  "products": {
+    "title": "Autobebe apps",
+    "href": "/platforms",
+    "experience": "Autobebe’s iOS apps include JoyTriage for patient intake and symptom summaries for clinical review, and AIBeautyLens for skin analysis and reports in aesthetic consultations.",
+    "pilot": "A clinic could explore administrative intake using fictional cases and clinician review. Keep patient information out of this chat.",
+    "question": "Are you interested in a product demo or a custom workflow?"
+  },
+  "architecture": {
+    "title": "Architecture and leadership",
+    "href": "/about",
+    "experience": "Bert has led engineering teams, mentored developers and architects, reviewed software designs, and written roadmaps and technical standards. His experience includes enterprise architecture, manufacturing systems, member services, Java and .NET, REST APIs, cloud and hybrid systems on AWS and Azure, containers and automated delivery.",
+    "pilot": "Bert could review one application with your team, trace its dependencies and identify where an AI component could fit. A first stage could include a diagram, a build-or-buy comparison, an implementation plan and a handover session.",
+    "question": "Do you need an architecture review, help with implementation or guidance for your team?"
+  },
+  "health": {
+    "title": "Healthcare and insurance",
+    "href": "/about",
+    "experience": "Bert’s background includes healthcare integration, secure information exchange, benefits administration and insurance systems. His architecture work includes clinical and administrative workflows and healthcare interoperability standards such as HL7 and FHIR.",
+    "pilot": "For an intake pilot, map a fictional referral to the fields your system needs. Flag missing information for review and keep a person responsible for any clinical decision.",
+    "question": "Which administrative step takes time away from your staff?"
+  }
+}

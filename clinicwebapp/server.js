@@ -51,6 +51,7 @@ app.use((req, res, next) => {
 });
 
 app.use(compression());
+app.use('/api/project-chat', require('./project-chat').projectChat());
 app.use(cors());
 app.use(express.json());
 

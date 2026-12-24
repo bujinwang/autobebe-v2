@@ -51,7 +51,7 @@
     "start": "react-scripts start",
     "build": "react-scripts build",
     "test": "react-scripts test",
-    "test:server": "node --test server-seo.test.js",
+    "test:server": "node --test server-seo.test.js project-chat.test.js",
     "eject": "react-scripts eject",
     "serve": "node server.js"
   },

@@ -14,7 +14,7 @@ The public website and the clinic portal share this React application. Run the c
 | `/login` | Clinic staff sign-in |
 | `/privacy` | Existing privacy policy |
 
-The marketing components are in `src/pages/autobebesys/`, with the common navigation in `src/components/PublicLayout.tsx` and styles in `src/styles/consulting.css`. The clinic portal retains its own authenticated routes. Enquiries go through the existing backend endpoint `POST /api/support/message` to the support mailbox. The direct email link goes to Bert.
+The marketing components are in `src/pages/autobebesys/`, with the common navigation in `src/components/PublicLayout.tsx` and styles in `src/styles/consulting.css`. The clinic portal retains its own authenticated routes. Enquiries go through the existing backend endpoint `POST /api/support/message` to Bert’s public business inbox.
 
 The homepage hero is progressively enhanced by `src/pages/autobebesys/HeroScene.tsx`, a lazy-loaded Three.js layer sampled from `public/images/rockies.webp`. The original image remains in the markup as the fallback for no WebGL and `prefers-reduced-motion: reduce`; the scene also pauses offscreen or in a hidden tab.
 
@@ -68,3 +68,14 @@ fly deploy --app autobebesys
 ```
 
 Check [the homepage](https://www.autobebesys.com/), [clinic sign-in](https://www.autobebesys.com/login), [apps](https://www.autobebesys.com/platforms) and [security work](https://www.autobebesys.com/security). Check the apex domain independently. A Cloudflare 525 response requires investigating the origin TLS connection and certificate before changing application routes. Keep the existing mail records and TLS verification settings in place.
+
+## Public project assistant
+
+The public layout includes a project guide. The clinic sign-in, reset and protected screens do not include it. The guide runs locally with no model key. In production the website Express process also serves the optional DeepSeek chat at `/api/project-chat`, before the static site's CORS middleware.
+
+- Store a dedicated DeepSeek key as the runtime secret `PROJECT_CHAT_DEEPSEEK_KEY` for the Fly app `autobebesys`. Keep it out of Git, build arguments, `REACT_APP_*`, the clinical API and chat transcripts. Removing it restores guide-only mode. No model call is made by the status GET.
+- To exercise the integrated app, build with `npm run build` and run `npm run serve` with the key provided through a secret manager. Open `http://localhost:3001` in development. The standalone React dev server has no chat API and uses the guide. Run `npm run test:server` and `CI=true npm test -- --watchAll=false --runInBand` for simulated provider and mail checks.
+- Visitors opt in to sending one question and up to four recent exchanges to DeepSeek. The server has no chat database or model tools. The shared filters catch some obvious identifiers and secrets, but cannot recognize every kind of sensitive text. Use fictional examples. Keep provider retention and data processing terms under review.
+- The server limits each process to 10 model requests per IP per minute, 240 per hour overall, and five concurrent calls. These limits reset on restart and multiply across machines. Use provider billing controls for an account-wide limit.
+- Update the public profile in `src/projectChat/knowledge.json`. Keep delivered work in `experience` and hypothetical projects in `pilot`. The profile draws on Bert’s architecture and healthcare résumés, the published case study, About, Security, Apps and pilot guide. Keep client-confidential details, private contacts, rates and résumé files out of it.
+- The assistant suggests a handoff for quotes, scheduling, formal decisions and requests for a person. A visitor can always ask directly. The existing support endpoint receives only the visitor-reviewed brief, name, reply email and a fixed subject after explicit submission. A production submission sends real mail. The model cannot send messages or book time.

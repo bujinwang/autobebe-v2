@@ -1,4 +1,5 @@
-import axiosInstance from './axiosConfig';
+import axios from 'axios';
+import { API_BASE_URL } from '../config';
 
 interface ContactFormData {
   name: string;
@@ -13,21 +14,14 @@ interface ContactResponse {
   error?: string;
 }
 
-class ContactService {
-  private baseUrl = '/support';
-
+// This is a public form. Never use the authenticated clinic client's interceptors.
+const contactService = {
   async sendSupportMessage(formData: ContactFormData): Promise<ContactResponse> {
-    try {
-      const response = await axiosInstance.post<ContactResponse>(`${this.baseUrl}/message`, formData);
-      return response.data;
-    } catch (error: any) {
-      if (error.response?.data?.error) {
-        throw new Error(error.response.data.error);
-      }
-      throw new Error('Failed to send message. Please try again later.');
-    }
-  }
-}
+    const response = await axios.post<ContactResponse>(API_BASE_URL + '/support/message', formData, {
+      timeout: 20000, withCredentials: false,
+    });
+    return response.data;
+  },
+};
 
-const contactServiceInstance = new ContactService();
-export default contactServiceInstance; 
+export default contactService;

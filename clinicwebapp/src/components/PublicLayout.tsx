@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigationType } from 'react-router-dom';
 import { ArrowUpRight, Menu, X } from 'react-feather';
 import '../styles/consulting.css';
 import { applySeo } from '../seo/seo';
+import ProjectChat from '../projectChat/ProjectChat';
 
 const links = [
   ['Services', '/#services'],
@@ -94,6 +95,7 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
           </div>
         </div>
       </footer>
+      <ProjectChat />
     </div>
   );
 }

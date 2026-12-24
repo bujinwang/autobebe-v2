@@ -26,7 +26,8 @@ COPY package*.json ./
 RUN npm install --legacy-peer-deps --production
 
 # Copy the server and the SEO head builder it requires at runtime
-COPY server.js server-seo.js ./
+COPY server.js server-seo.js project-chat.js ./
+COPY src/projectChat/knowledge.json src/projectChat/rules.js ./src/projectChat/
 COPY src/seo/siteMeta.json ./src/seo/siteMeta.json
 
 # Copy build files from the build stage
