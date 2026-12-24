@@ -1,6 +1,7 @@
 const express = require('express');
 const path = require('path');
 const fs = require('fs');
+const crypto = require('crypto');
 const compression = require('compression');
 const cors = require('cors');
 const { getRedirect, getSeo, injectSeo, normalizePathname } = require('./server-seo');
@@ -14,15 +15,16 @@ app.disable('x-powered-by');
 // Security headers applied to every response (HTML, assets, redirects, API-ish
 // JSON, and errors). The CSP is tuned for the CRA SPA: MUI/emotion injects
 // inline styles, the Three.js hero needs blob: workers/images, and the clinic
-// portal calls the Fly-hosted API. script-src stays 'self'; the only inline
-// script in index.html is a non-executable application/ld+json data block.
+// portal calls the Cloudflare-fronted API at api.autobebesys.com. script-src
+// stays 'self'; the only inline script in index.html is a non-executable
+// application/ld+json data block.
 const CONTENT_SECURITY_POLICY = [
   "default-src 'self'",
   "script-src 'self'",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self' data:",
-  "connect-src 'self' https://autobebe-backend.fly.dev",
+  "connect-src 'self' https://api.autobebesys.com",
   "worker-src 'self' blob:",
   "manifest-src 'self'",
   "frame-ancestors 'none'",
@@ -39,6 +41,27 @@ app.use((req, res, next) => {
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
   res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=()');
   next();
+});
+
+// Origin protection: Cloudflare adds X-Origin-Secret for the public hostnames,
+// so direct requests to the *.fly.dev origin (which bypass Cloudflare) are
+// rejected. Unset in local dev, where the check is skipped.
+function secretMatches(provided, expected) {
+  const a = crypto.createHash('sha256').update(String(provided || '')).digest();
+  const b = crypto.createHash('sha256').update(String(expected)).digest();
+  return crypto.timingSafeEqual(a, b);
+}
+
+app.use((req, res, next) => {
+  const expected = process.env.ORIGIN_SECRET;
+  if (!expected) return next();
+  if (req.path === '/healthz') return next();
+  if (secretMatches(req.get('x-origin-secret'), expected)) return next();
+  return res.status(403).json({ error: 'Forbidden' });
+});
+
+app.get('/healthz', (req, res) => {
+  res.status(200).json({ status: 'ok' });
 });
 
 // Source maps are not built or deployed; never fall through to the SPA
