@@ -32,6 +32,16 @@ const options: swaggerJsdoc.Options = {
   apis: ['./src/routes/*.ts', './src/models/*.ts'],
 };
 
-const swaggerSpec = swaggerJsdoc(options);
+const swaggerSpec = swaggerJsdoc(options) as {
+  paths?: Record<string, unknown>;
+  [key: string]: unknown;
+};
+
+// The /users router is not mounted in app.ts, so drop its stale paths.
+if (swaggerSpec.paths) {
+  swaggerSpec.paths = Object.fromEntries(
+    Object.entries(swaggerSpec.paths).filter(([path]) => !path.startsWith('/users'))
+  );
+}
 
 export default swaggerSpec; 

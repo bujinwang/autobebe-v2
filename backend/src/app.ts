@@ -19,14 +19,54 @@ import { authenticate } from './middleware/auth';
 
 const app = express();
 
-// Add CORS middleware
-app.use(cors());
+// Do not advertise the framework in response headers
+app.disable('x-powered-by');
+
+// CORS: restrict to an explicit allowlist. Requests without an Origin header
+// (server-to-server, curl, same-origin navigations) are allowed.
+const DEFAULT_ALLOWED_ORIGINS = [
+  'https://www.autobebesys.com',
+  'https://autobebesys.com',
+  'https://autobebesys.fly.dev',
+  'https://joytriage.fly.dev',
+];
+
+const envAllowedOrigins = (process.env.ALLOWED_ORIGINS || '')
+  .split(',')
+  .map((origin) => origin.trim())
+  .filter(Boolean);
+
+const allowedOrigins = new Set([...DEFAULT_ALLOWED_ORIGINS, ...envAllowedOrigins]);
+
+const isLocalhostOrigin = (origin: string) =>
+  /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin);
+
+const corsOptions: cors.CorsOptions = {
+  origin: (origin, callback) => {
+    if (!origin) {
+      return callback(null, true);
+    }
+    if (allowedOrigins.has(origin)) {
+      return callback(null, true);
+    }
+    if (config.nodeEnv !== 'production' && isLocalhostOrigin(origin)) {
+      return callback(null, true);
+    }
+    return callback(null, false);
+  },
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
+};
+
+app.use(cors(corsOptions));
 
 // Middleware to parse JSON bodies
 app.use(express.json());
 
-// Swagger documentation
-app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
+// Swagger documentation (development only)
+if (config.nodeEnv !== 'production') {
+  app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
+}
 
 // Log configuration for debugging (remove in production)
 if (config.nodeEnv === 'development') {

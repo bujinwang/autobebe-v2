@@ -12,7 +12,16 @@ const RESET_TOKEN_EXPIRY = 3600000; // 1 hour in milliseconds
 
 export const login = async (req: Request, res: Response) => {
   try {
-    const { email, password } = req.body;
+    const { email, password } = req.body || {};
+
+    if (
+      typeof email !== 'string' ||
+      !email.trim() ||
+      typeof password !== 'string' ||
+      !password
+    ) {
+      return res.status(400).json({ message: 'Email and password are required' });
+    }
 
     // Find user by email
     const user = await prisma.user.findUnique({
@@ -61,50 +70,63 @@ export const login = async (req: Request, res: Response) => {
 };
 
 export const forgotPassword = async (req: Request, res: Response) => {
-  try {
-    const { email } = req.body;
+  const genericMessage =
+    'If an account with that email exists, a reset link has been sent.';
 
+  const { email } = req.body || {};
+
+  if (typeof email !== 'string' || !email.trim()) {
+    return res.status(400).json({ message: 'Email is required' });
+  }
+
+  // Always return the same response whether or not the account exists, to
+  // avoid leaking email addresses. Errors are logged server-side only.
+  try {
     // Find user by email
     const user = await prisma.user.findUnique({
       where: { email }
     });
 
-    if (!user) {
-      return res.status(404).json({ message: 'User not found' });
-    }
+    if (user) {
+      // Generate reset token
+      const resetToken = uuidv4();
+      const resetTokenExpiry = new Date(Date.now() + RESET_TOKEN_EXPIRY);
 
-    // Generate reset token
-    const resetToken = uuidv4();
-    const resetTokenExpiry = new Date(Date.now() + RESET_TOKEN_EXPIRY);
+      // Store reset token in database
+      await prisma.user.update({
+        where: { id: user.id },
+        data: {
+          resetToken,
+          resetTokenExpiry
+        }
+      });
 
-    // Store reset token in database
-    await prisma.user.update({
-      where: { id: user.id },
-      data: {
-        resetToken,
-        resetTokenExpiry
+      // Send reset email
+      const success = await emailService.sendPasswordResetEmail(email, user.name, resetToken);
+
+      if (!success) {
+        console.error(`Failed to send password reset email for user ${user.id}`);
       }
-    });
-
-    // Send reset email
-    const success = await emailService.sendPasswordResetEmail(email, user.name, resetToken);
-    
-    if (!success) {
-      return res.status(500).json({ message: 'Failed to send reset email' });
     }
-
-    return res.status(200).json({
-      message: 'Password reset instructions have been sent to your email'
-    });
   } catch (error) {
     console.error('Forgot password error:', error);
-    return res.status(500).json({ message: 'Internal server error' });
   }
+
+  return res.status(200).json({ message: genericMessage });
 };
 
 export const resetPassword = async (req: Request, res: Response) => {
   try {
-    const { token, newPassword } = req.body;
+    const { token, newPassword } = req.body || {};
+
+    if (
+      typeof token !== 'string' ||
+      !token.trim() ||
+      typeof newPassword !== 'string' ||
+      !newPassword
+    ) {
+      return res.status(400).json({ message: 'Token and new password are required' });
+    }
 
     // Find user with valid reset token
     const user = await prisma.user.findFirst({

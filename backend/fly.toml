@@ -28,4 +28,4 @@ primary_region = 'yyz'
   MEDICAL_AI_PROVIDER = "DeepSeek"
   MEDICAL_AI_MODEL = "deepseek-chat"
   MEDICAL_AI_URL = "https://api.deepseek.com/chat/completions"
-  ALLOWED_ORIGINS = "https://autobebesys.fly.dev,https://joytriage.fly.dev"
+  ALLOWED_ORIGINS = "https://www.autobebesys.com,https://autobebesys.com,https://autobebesys.fly.dev,https://joytriage.fly.dev"
