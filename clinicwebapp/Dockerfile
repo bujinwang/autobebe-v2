@@ -12,6 +12,8 @@ COPY . .
 
 # Build the app
 ENV GENERATE_SOURCEMAP=false
+# Keep webpack inside the Colima VM's memory budget during local builds.
+ENV NODE_OPTIONS=--max-old-space-size=2048
 RUN npm run build
 
 # Production stage
