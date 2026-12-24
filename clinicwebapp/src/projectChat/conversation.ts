@@ -66,7 +66,7 @@ export function localReply(question: string, turns: Turn[]): Turn {
 }
 
 export async function ask(question: string, turns: Turn[], signal: AbortSignal): Promise<Turn> {
-  const history = turns.slice(-4).map(t => ({ question: t.question, answer: t.answer }));
+  const history = turns.slice(-4).map(t => ({ question: t.question, answer: t.answer.slice(0, 1100) }));
   const response = await fetch('/api/project-chat', {
     method: 'POST', signal, credentials: 'omit', redirect: 'error',
     headers: { 'Content-Type': 'application/json' },

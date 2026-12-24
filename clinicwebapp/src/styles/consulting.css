@@ -228,3 +228,7 @@
   .ab-toolbar .ab-brand span span { display: none; }
   .ab-hero .ab-actions { flex-direction: column; align-items: start; gap: .3rem; }
 }
+
+.ab-site .ab-mail-fallback { margin-block: .7rem; padding: .8rem; background: #f0f6f8; border-radius: .7rem; }
+.ab-site .ab-mail-fallback p { margin: 0 0 .5rem; font-size: .92rem; }
+.ab-site .ab-mail-fallback :is(button,a) { color: var(--teal); background: none; border: 0; padding: .4rem 0; margin-right: 1rem; font: inherit; font-size: .9rem; font-weight: 600; text-decoration: underline; }

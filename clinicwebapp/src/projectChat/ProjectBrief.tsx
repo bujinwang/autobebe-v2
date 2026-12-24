@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { ArrowLeft, ArrowUpRight, CheckCircle, Mail, Phone } from 'react-feather';
+import EmailFallback from '../components/EmailFallback';
 import contactService from '../services/contactService';
 
 type Props = { draft: string; changeDraft: (draft: string) => void; back: () => void; done: () => void };
@@ -49,7 +50,7 @@ export default function ProjectBrief({ draft, changeDraft, back, done }: Props) 
         <label>Name<input name="name" required pattern=".*\S.*" maxLength={100} autoComplete="name" disabled={sending} /></label>
         <label>Reply email<input type="email" name="email" required maxLength={254} autoComplete="email" disabled={sending} /></label>
         <small>Review the draft and remove confidential details. Only these fields go to Bert when you send. The form does not share your contact details with DeepSeek.</small>
-        {status === 'failed' && <p role="alert">We couldn’t confirm delivery. Your draft is here. Try again or email bert@autobebesys.com.</p>}
+        {status === 'failed' && <EmailFallback subject="Project brief for Bert Wang" readMessage={() => draft} />}
         <button type="submit" className="pc-action" disabled={sending || !draft.trim()}>
           {sending ? 'Sending…' : 'Send brief to Bert'} <ArrowUpRight size={18} />
         </button>

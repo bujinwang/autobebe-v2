@@ -21,16 +21,16 @@ The homepage hero is progressively enhanced by `src/pages/autobebesys/HeroScene.
 ## Local development
 
 ```sh
-npm ci --legacy-peer-deps
+npm ci
 npm start
 ```
 
-The development server uses port 3001 by default. Set `REACT_APP_API_URL` in an untracked `.env.local` for a local API. React embeds those variables in the frontend bundle. Keep secrets out of them.
+Use Node 24, matching the Docker image. The development server uses port 3001 by default. Set `REACT_APP_API_URL` in an untracked `.env.local` for a local API. React embeds those variables in the frontend bundle. Keep secrets out of them.
 
 ## Checks
 
 ```sh
-npm test -- --watchAll=false --runInBand
+npm test -- --runInBand
 npm run test:server
 npx tsc --noEmit
 npm run build
@@ -74,8 +74,17 @@ Check [the homepage](https://www.autobebesys.com/), [clinic sign-in](https://www
 The public layout includes a project guide. The clinic sign-in, reset and protected screens do not include it. The guide runs locally with no model key. In production the website Express process also serves the optional DeepSeek chat at `/api/project-chat`, before the static site's CORS middleware.
 
 - Store a dedicated DeepSeek key as the runtime secret `PROJECT_CHAT_DEEPSEEK_KEY` for the Fly app `autobebesys`. Keep it out of Git, build arguments, `REACT_APP_*`, the clinical API and chat transcripts. Removing it restores guide-only mode. No model call is made by the status GET.
-- To exercise the integrated app, build with `npm run build` and run `npm run serve` with the key provided through a secret manager. Open `http://localhost:3001` in development. The standalone React dev server has no chat API and uses the guide. Run `npm run test:server` and `CI=true npm test -- --watchAll=false --runInBand` for simulated provider and mail checks.
+- To exercise the integrated app, build with `npm run build` and run `npm run serve` with the key provided through a secret manager. Open `http://localhost:3001` in development. The development server uses esbuild watch mode with the same Express routes. Refresh after editing. Run `npm run test:server` and `CI=true npm test -- --runInBand` for simulated provider and mail checks.
 - Visitors opt in to sending one question and up to four recent exchanges to DeepSeek. The server has no chat database or model tools. The shared filters catch some obvious identifiers and secrets, but cannot recognize every kind of sensitive text. Use fictional examples. Keep provider retention and data processing terms under review.
 - The server limits each process to 10 model requests per IP per minute, 240 per hour overall, and five concurrent calls. These limits reset on restart and multiply across machines. Use provider billing controls for an account-wide limit.
 - Update the public profile in `src/projectChat/knowledge.json`. Keep delivered work in `experience` and hypothetical projects in `pilot`. The profile draws on Bert’s architecture and healthcare résumés, the published case study, About, Security, Apps and pilot guide. Keep client-confidential details, private contacts, rates and résumé files out of it.
 - The assistant suggests a handoff for quotes, scheduling, formal decisions and requests for a person. A visitor can always ask directly. The existing support endpoint receives only the visitor-reviewed brief, name, reply email and a fixed subject after explicit submission. A production submission sends real mail. The model cannot send messages or book time.
+
+
+## Production verification
+
+Build from a clean checkout of this directory. The Docker build installs from the lockfile, tests the web and server code, then compiles a fresh frontend. The build checks for the launcher, the consent screen, the chat endpoint and the Cloudflare API address. Avoid reusing a prebuilt bundle. The runtime image contains the Express dependencies and compiled assets.
+
+After deployment, check that the public homepage opens the consent screen and that clinic sign-in has no launcher. In a fresh AI conversation ask about the insurance claims case study, then ask how many minutes the team saved. Both replies should be labelled DeepSeek. A model failure offers the local guide and an explicit way to resume. Server logs include a failure category without message content.
+
+The separate autobebe-backend service needs MJ_APIKEY_PUBLIC and MJ_APIKEY_PRIVATE as Fly runtime secrets and an authorized Mailjet sender. Never supply them at frontend build time. Delivery testing sends real email. Use an approved test brief and confirm receipt in the inbox. On failure the visitor can copy only their current draft and contact Bert directly.

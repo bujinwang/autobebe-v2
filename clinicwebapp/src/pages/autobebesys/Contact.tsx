@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { ArrowRight, CheckCircle } from 'react-feather';
+import EmailFallback from '../../components/EmailFallback';
 import contactService from '../../services/contactService';
 
 const topics = {
@@ -14,6 +15,7 @@ const topics = {
 };
 
 export default function Contact() {
+  const messageRef = React.useRef<HTMLTextAreaElement>(null);
   const [params] = useSearchParams();
   const topic = params.get('topic') || '';
   const [status, setStatus] = useState<'idle' | 'empty' | 'sending' | 'error' | 'sent'>('idle');
@@ -69,10 +71,10 @@ export default function Contact() {
               {Object.values(topics).map(value => <option key={value}>{value}</option>)}
             </select>
           </label>
-          <label>Message<textarea name="message" rows={4} required maxLength={3000} aria-describedby="ab-hint" /></label>
+          <label>Message<textarea ref={messageRef} name="message" rows={4} required maxLength={3000} aria-describedby="ab-hint" /></label>
           <small id="ab-hint">Please leave out patient records, client details and other confidential information.</small>
           {status === 'empty' && <p role="alert">Please enter a message.</p>}
-          {status === 'error' && <p role="alert">We couldn’t confirm delivery. Please try again or email Bert directly.</p>}
+          {status === 'error' && <EmailFallback subject="Autobebe enquiry" readMessage={() => messageRef.current?.value || ''} />}
           <button type="submit" className="ab-btn" disabled={status === 'sending'}>
             {status === 'sending' ? 'Sending…' : 'Send message'} <ArrowRight size={18} />
           </button>

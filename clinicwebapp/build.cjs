@@ -3,6 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const esbuild = require('esbuild');
 const watch = process.argv.includes('--watch');
+if (watch && fs.existsSync('.env.local')) process.loadEnvFile('.env.local');
 const mode = watch ? 'development' : 'production';
 const env = require('node:util').parseEnv(fs.readFileSync(watch ? '.env' : '.env.production', 'utf8'));
 const api = (watch && process.env.REACT_APP_API_URL) || env.REACT_APP_API_URL;

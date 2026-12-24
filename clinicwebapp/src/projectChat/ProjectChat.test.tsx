@@ -46,6 +46,12 @@ test('local guide works without provider and drafts an editable, opt-in request'
   fireEvent.click(screen.getByText('Send brief to Bert'));
   expect(await screen.findByRole('alert')).toHaveTextContent('couldn’t confirm');
   expect(screen.getByLabelText('Project brief')).toHaveValue('Review our invoice workflow');
+  const copy = jest.fn().mockResolvedValue(undefined);
+  Object.defineProperty(navigator, 'clipboard', {configurable: true, value: {writeText: copy}});
+  fireEvent.click(screen.getByText('Copy message'));
+  expect(await screen.findByText('Copied')).toBeVisible();
+  expect(copy).toHaveBeenCalledWith('Review our invoice workflow');
+  expect(send).toHaveBeenCalledTimes(1);
   fireEvent.click(screen.getByText('Send brief to Bert'));
   expect(await screen.findByText('Brief sent to Bert')).toBeVisible();
   expect(send).toHaveBeenLastCalledWith({
