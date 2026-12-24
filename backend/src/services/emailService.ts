@@ -4,7 +4,18 @@ interface EmailOptions {
   to: string;
   subject: string;
   html: string;
+  replyTo?: { email: string; name?: string };
 }
+
+const PUBLIC_EMAIL = 'bert@autobebesys.com';
+
+const escapeHtml = (value: string): string =>
+  value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
 
 const mailjet = Mailjet.apiConnect(
   process.env.MJ_APIKEY_PUBLIC || '',
@@ -13,12 +24,12 @@ const mailjet = Mailjet.apiConnect(
 
 export const sendEmail = async (options: EmailOptions): Promise<boolean> => {
   try {
-    await mailjet.post('send', { version: 'v3.1' }).request({
+    const response = await mailjet.post('send', { version: 'v3.1' }).request({
       Messages: [
         {
           From: {
-            Email: 'noreply@autobebesys.com',
-            Name: 'AutoBebe System'
+            Email: PUBLIC_EMAIL,
+            Name: 'Autobebe Systems'
           },
           To: [
             {
@@ -26,11 +37,24 @@ export const sendEmail = async (options: EmailOptions): Promise<boolean> => {
               Name: options.to.split('@')[0]
             }
           ],
+          ...(options.replyTo
+            ? {
+                ReplyTo: {
+                  Email: options.replyTo.email,
+                  Name: options.replyTo.name || options.replyTo.email
+                }
+              }
+            : {}),
           Subject: options.subject,
           HTMLPart: options.html
         }
       ]
     });
+    const message = (response as any)?.body?.Messages?.[0];
+    if (message && message.Status && message.Status !== 'success') {
+      console.error('Email sending error:', message.Status, message.ErrorMessage || '');
+      throw new Error('Failed to send email');
+    }
     return true;
   } catch (error) {
     console.error('Email sending error:', error);
@@ -103,19 +127,20 @@ async function send2FACode(to: string, name: string, code: string): Promise<bool
 async function sendSupportMessage(from: { name: string; email: string }, subject: string, message: string): Promise<boolean> {
   try {
     return await sendEmail({
-      to: 'support@autobebesys.com',
+      to: PUBLIC_EMAIL,
+      replyTo: { email: from.email, name: from.name },
       subject: `Support Request: ${subject}`,
       html: `
         <h2>New Support Message</h2>
         <div style="margin-bottom: 20px;">
-          <strong>From:</strong> ${from.name} (${from.email})
+          <strong>From:</strong> ${escapeHtml(from.name)} (${escapeHtml(from.email)})
         </div>
         <div style="margin-bottom: 20px;">
-          <strong>Subject:</strong> ${subject}
+          <strong>Subject:</strong> ${escapeHtml(subject)}
         </div>
         <div style="margin-bottom: 20px;">
           <strong>Message:</strong><br>
-          <p style="white-space: pre-wrap;">${message}</p>
+          <p style="white-space: pre-wrap;">${escapeHtml(message)}</p>
         </div>
       `
     });
