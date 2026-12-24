@@ -10,6 +10,46 @@ const PORT = process.env.PORT || 3001;
 const BUILD_DIR = path.join(__dirname, 'build');
 
 app.disable('x-powered-by');
+
+// Security headers applied to every response (HTML, assets, redirects, API-ish
+// JSON, and errors). The CSP is tuned for the CRA SPA: MUI/emotion injects
+// inline styles, the Three.js hero needs blob: workers/images, and the clinic
+// portal calls the Fly-hosted API. script-src stays 'self'; the only inline
+// script in index.html is a non-executable application/ld+json data block.
+const CONTENT_SECURITY_POLICY = [
+  "default-src 'self'",
+  "script-src 'self'",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob:",
+  "font-src 'self' data:",
+  "connect-src 'self' https://autobebe-backend.fly.dev",
+  "worker-src 'self' blob:",
+  "manifest-src 'self'",
+  "frame-ancestors 'none'",
+  "base-uri 'self'",
+  "object-src 'none'",
+  "form-action 'self'",
+].join('; ');
+
+app.use((req, res, next) => {
+  res.setHeader('Content-Security-Policy', CONTENT_SECURITY_POLICY);
+  res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', 'DENY');
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=()');
+  next();
+});
+
+// Source maps are not built or deployed; never fall through to the SPA
+// catch-all and hand out index.html for a .map URL.
+app.use((req, res, next) => {
+  if (req.path.toLowerCase().endsWith('.map')) {
+    return res.status(404).type('text').send('Not Found');
+  }
+  return next();
+});
+
 app.use(compression());
 app.use(cors());
 app.use(express.json());

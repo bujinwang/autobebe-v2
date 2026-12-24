@@ -11,6 +11,7 @@ RUN npm install --legacy-peer-deps
 COPY . .
 
 # Build the app
+ENV GENERATE_SOURCEMAP=false
 RUN npm run build
 
 # Production stage
