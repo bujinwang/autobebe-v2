@@ -119,7 +119,7 @@ export default function ProjectChat() {
         <div className="pc-head">
           <img src="/summit.svg" width="34" alt="" />
           <div><strong id="pc-title">Project assistant</strong>
-            <span>{review ? 'Autobebe Systems' : mode === 'ai' ? 'AI chat with DeepSeek' : mode === 'guide' ? 'Guided answers' : 'Autobebe Systems'}</span>
+            <span>{review ? 'Autobebe Systems' : mode === 'ai' ? 'AI chat' : mode === 'guide' ? 'Guided answers' : 'Autobebe Systems'}</span>
           </div>
           {!review && chatting && <button type="button" title="Clear and start over" aria-label="Clear and start over" onClick={clear}><RotateCcw size={17} /></button>}
           <button type="button" onClick={() => dialog.current?.close()} aria-label="Close project assistant"><X size={22} /></button>
@@ -133,8 +133,8 @@ export default function ProjectChat() {
                 <p>Describe one task. I can suggest a small pilot, share Bert’s experience or help you prepare a brief for him.</p>
                 {mode === 'loading' && <p role="status">Opening the guide…</p>}
                 {mode === 'choice' && <>
-                  <p className="pc-notice">AI chat sends your message and up to four recent exchanges to DeepSeek for processing, possibly outside Canada. AI can make mistakes. Leave out personal, patient and confidential details.</p>
-                  <button type="button" className="pc-action" onClick={() => setMode('ai')}>Start DeepSeek chat <ArrowRight size={18} /></button>
+                  <p className="pc-notice">AI chat uses DeepSeek to answer. Your message and up to four recent exchanges are sent for processing, possibly outside Canada. AI can make mistakes — please leave out personal, patient and confidential details.</p>
+                  <button type="button" className="pc-action" onClick={() => setMode('ai')}>Start AI chat <ArrowRight size={18} /></button>
                   <button type="button" className="pc-text" onClick={() => setMode('guide')}>Use the local guide instead</button>
                 </>}
                 {chatting && <div className="pc-starters">

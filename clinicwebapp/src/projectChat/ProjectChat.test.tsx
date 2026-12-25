@@ -65,7 +65,7 @@ test('explicit consent, sensitive text block, multi-turn chat and a direct hando
   openChat();
   expect(await screen.findByText(/possibly outside Canada/)).toBeVisible();
   expect(screen.queryByLabelText('Project question')).toBeNull();
-  fireEvent.click(screen.getByText('Start DeepSeek chat'));
+  fireEvent.click(screen.getByText('Start AI chat'));
   const input = screen.getByLabelText('Project question');
   fireEvent.change(input, { target: { value: 'test@example.org' } });
   fireEvent.click(screen.getByLabelText('Send question'));
@@ -92,7 +92,7 @@ test('explicit consent, sensitive text block, multi-turn chat and a direct hando
 test('provider failure moves to the local guide without a second provider request', async () => {
   network.mockResolvedValueOnce(mockResponse({ enabled: true })).mockRejectedValueOnce(new Error('offline')).mockResolvedValueOnce(mockResponse({ enabled: false }));
   openChat();
-  fireEvent.click(await screen.findByText('Start DeepSeek chat'));
+  fireEvent.click(await screen.findByText('Start AI chat'));
   fireEvent.click(screen.getByText('What has Bert built before?'));
   expect(await screen.findByText(/AI unavailable/)).toBeVisible();
   expect(screen.getByText(/former CTO/)).toBeVisible();
@@ -114,7 +114,7 @@ test('a failed follow-up keeps the case study context and lets the visitor resum
     .mockResolvedValueOnce(mockResponse(reply)).mockResolvedValueOnce({ok: false, status: 503})
     .mockResolvedValueOnce(mockResponse({ ...reply, answer: 'Staff reviewed each claim.' }));
   openChat();
-  fireEvent.click(await screen.findByText('Start DeepSeek chat'));
+  fireEvent.click(await screen.findByText('Start AI chat'));
   const askQuestion = (value: string) => {
     fireEvent.change(screen.getByLabelText('Project question'), { target: {value} });
     fireEvent.click(screen.getByLabelText('Send question'));

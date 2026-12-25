@@ -18,7 +18,7 @@ const html = {
       const files = Object.entries(metafile.outputs);
       const [main, entry] = files.find(([, file]) => file.entryPoint === 'src/index.tsx');
       const bundle = files.filter(([file]) => file.endsWith('.js')).map(([file]) => fs.readFileSync(file, 'utf8')).join('\n');
-      for (const marker of ['Ask about a project', '/api/project-chat', 'Start DeepSeek chat', api]) {
+      for (const marker of ['Ask about a project', '/api/project-chat', 'Start AI chat', api]) {
         if (!bundle.includes(marker)) throw new Error('Missing required website feature: ' + marker);
       }
       const url = file => '/' + path.relative(out, file).split(path.sep).join('/');
