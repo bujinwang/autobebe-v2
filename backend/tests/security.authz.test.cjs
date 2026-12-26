@@ -20,6 +20,8 @@
  */
 const { test, before, after } = require('node:test');
 const assert = require('node:assert/strict');
+const crypto = require('node:crypto');
+const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
 
 const DB_URL =
@@ -113,9 +115,23 @@ before(async () => {
   }
   Object.assign(fx, { patientClinic1: p1, patientClinic2: p2, appointmentClinic1: a1 });
 
-  tokens.staff2 = await login('doctor.downtown@autobebe.com', 'downtown123'); // STAFF, clinic-002
-  tokens.admin2 = await login('admin.downtown@autobebe.com', 'admin456'); // CLINIC_ADMIN, clinic-002
-  tokens.staff1 = await login('doctor@autobebe.com', 'doctor123'); // STAFF, clinic-001
+  // Dedicated throwaway users with a runtime-only password so these regression
+  // fixtures never embed the retired seed credentials or any shared default.
+  const fixturePassword = crypto.randomBytes(24).toString('base64url');
+  const fixturePasswordHash = await bcrypt.hash(fixturePassword, 10);
+  const fixtureUsers = [
+    { key: 'staff2', email: 'sectest-staff2@example.invalid', name: 'SecTest Staff 2', role: 'STAFF', clinicId: 'clinic-002' },
+    { key: 'admin2', email: 'sectest-admin2@example.invalid', name: 'SecTest Admin 2', role: 'CLINIC_ADMIN', clinicId: 'clinic-002' },
+    { key: 'staff1', email: 'sectest-staff1@example.invalid', name: 'SecTest Staff 1', role: 'STAFF', clinicId: 'clinic-001' },
+  ];
+  for (const { key, ...fixtureUser } of fixtureUsers) {
+    await prisma.user.upsert({
+      where: { email: fixtureUser.email },
+      update: { password: fixturePasswordHash, role: fixtureUser.role, clinicId: fixtureUser.clinicId, isActive: true },
+      create: { ...fixtureUser, password: fixturePasswordHash },
+    });
+    tokens[key] = await login(fixtureUser.email, fixturePassword);
+  }
 });
 
 after(async () => {

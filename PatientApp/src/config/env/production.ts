@@ -1,6 +1,6 @@
 export default {
   API: {
-    BASE_URL: 'https://autobebe-backend.fly.dev/api', // Replace with your actual production API URL
+    BASE_URL: 'https://api.autobebesys.com/api',
     TIMEOUT: 30000, // Longer timeout for production
     RETRY_COUNT: 3,
   },
@@ -20,4 +20,4 @@ export default {
       CLINIC_INFO_TIMESTAMP: 'clinicInfoTimestamp',
     }
   }
-} as const; 
+} as const;

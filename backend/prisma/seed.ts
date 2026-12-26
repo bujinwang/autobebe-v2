@@ -1,9 +1,53 @@
 import { PrismaClient, UserRole } from '@prisma/client';
 import * as bcrypt from 'bcrypt';
 
+const LOCAL_DATABASE_HOSTS = new Set(['localhost', '127.0.0.1', '::1']);
+
+function assertLocalSeedEnvironment(): void {
+  if (process.env.NODE_ENV === 'production') {
+    throw new Error('Refusing to seed: NODE_ENV=production is not allowed');
+  }
+
+  const databaseUrl = process.env.DATABASE_URL;
+  if (!databaseUrl) {
+    throw new Error('Refusing to seed: DATABASE_URL is required');
+  }
+
+  let hostname: string;
+  try {
+    hostname = new URL(databaseUrl).hostname.toLowerCase();
+  } catch {
+    throw new Error('Refusing to seed: DATABASE_URL must be a valid URL');
+  }
+
+  const normalizedHostname = hostname.replace(/^\[|\]$/g, '');
+  if (!LOCAL_DATABASE_HOSTS.has(normalizedHostname)) {
+    throw new Error('Refusing to seed: DATABASE_URL must use localhost, 127.0.0.1, or ::1');
+  }
+}
+
+function requireSeedPassword(name: string): string {
+  const value = process.env[name];
+  if (!value || !value.trim()) {
+    throw new Error(`Refusing to seed: ${name} must be set to a non-empty value`);
+  }
+  return value;
+}
+
+assertLocalSeedEnvironment();
 const prisma = new PrismaClient();
 
 async function main() {
+  const seedPasswords = {
+    admin: requireSeedPassword('SEED_ADMIN_PASSWORD'),
+    doctor: requireSeedPassword('SEED_DOCTOR_PASSWORD'),
+    nurse: requireSeedPassword('SEED_NURSE_PASSWORD'),
+    downtownDoctor: requireSeedPassword('SEED_DOWNTOWN_DOCTOR_PASSWORD'),
+    downtownAdmin: requireSeedPassword('SEED_DOWNTOWN_ADMIN_PASSWORD'),
+    pediatrician: requireSeedPassword('SEED_PEDIATRICIAN_PASSWORD'),
+    pediatricAdmin: requireSeedPassword('SEED_PEDIATRIC_ADMIN_PASSWORD')
+  };
+
   // Create clinics
   const clinic1 = await prisma.clinicInfo.upsert({
     where: { id: 'clinic-001' },
@@ -51,49 +95,49 @@ async function main() {
   const users = [
     {
       email: 'admin@autobebe.com',
-      password: 'admin123',
+      password: seedPasswords.admin,
       name: 'Admin User',
       role: UserRole.SUPER_ADMIN,
       clinicId: clinic1.id
     },
     {
       email: 'doctor@autobebe.com',
-      password: 'doctor123',
+      password: seedPasswords.doctor,
       name: 'Dr. Smith',
       role: UserRole.STAFF,
       clinicId: clinic1.id
     },
     {
       email: 'nurse@autobebe.com',
-      password: 'nurse123',
+      password: seedPasswords.nurse,
       name: 'Nurse Johnson',
       role: UserRole.STAFF,
       clinicId: clinic1.id
     },
     {
       email: 'doctor.downtown@autobebe.com',
-      password: 'downtown123',
+      password: seedPasswords.downtownDoctor,
       name: 'Dr. Rodriguez',
       role: UserRole.STAFF,
       clinicId: clinic2.id
     },
     {
       email: 'admin.downtown@autobebe.com',
-      password: 'admin456',
+      password: seedPasswords.downtownAdmin,
       name: 'Downtown Admin',
       role: UserRole.CLINIC_ADMIN,
       clinicId: clinic2.id
     },
     {
       email: 'pediatrician@autobebe.com',
-      password: 'kids123',
+      password: seedPasswords.pediatrician,
       name: 'Dr. Williams',
       role: UserRole.STAFF,
       clinicId: clinic3.id
     },
     {
       email: 'admin.pediatric@autobebe.com',
-      password: 'admin789',
+      password: seedPasswords.pediatricAdmin,
       name: 'Pediatric Admin',
       role: UserRole.CLINIC_ADMIN,
       clinicId: clinic3.id
@@ -122,4 +166,4 @@ main()
   })
   .finally(async () => {
     await prisma.$disconnect();
-  }); 
+  });

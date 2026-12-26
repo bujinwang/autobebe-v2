@@ -11,4 +11,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Ping the app to keep it warm
-        run: curl -s https://autobebe-backend.fly.dev/api/public/clinics/list || echo "Ping failed"
+        run: curl -s https://api.autobebesys.com/api/public/clinics/list || echo "Ping failed"
