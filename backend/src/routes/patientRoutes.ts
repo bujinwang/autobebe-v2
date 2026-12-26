@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { patientController } from '../controllers/patientController';
-import { authenticate, authorizeClinicAdmin } from '../middleware/auth';
+import { authenticate, authorizeClinicAdmin, authorizeStaff } from '../middleware/auth';
 
 const router = Router();
 
@@ -64,7 +64,7 @@ router.use(authenticate);
  *       403:
  *         description: Forbidden
  */
-router.get('/', patientController.getAllPatients);
+router.get('/', authorizeStaff, patientController.getAllPatients);
 
 /**
  * @swagger
@@ -95,7 +95,7 @@ router.get('/', patientController.getAllPatients);
  *       404:
  *         description: Patient not found
  */
-router.get('/:id', patientController.getPatientById);
+router.get('/:id', authorizeStaff, patientController.getPatientById);
 
 /**
  * @swagger
@@ -125,7 +125,7 @@ router.get('/:id', patientController.getPatientById);
  *       403:
  *         description: Forbidden
  */
-router.post('/', patientController.createPatient);
+router.post('/', authorizeStaff, patientController.createPatient);
 
 /**
  * @swagger
@@ -164,7 +164,7 @@ router.post('/', patientController.createPatient);
  *       404:
  *         description: Patient not found
  */
-router.put('/:id', patientController.updatePatient);
+router.put('/:id', authorizeStaff, patientController.updatePatient);
 
 /**
  * @swagger
@@ -191,7 +191,7 @@ router.put('/:id', patientController.updatePatient);
  *       404:
  *         description: Patient not found
  */
-router.delete('/:id', patientController.deletePatient);
+router.delete('/:id', authorizeStaff, patientController.deletePatient);
 
 // Admin-only routes
 router.post('/cleanup-phone-numbers', authorizeClinicAdmin, patientController.cleanPhoneNumbers);

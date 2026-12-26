@@ -2,22 +2,26 @@ import { Request, Response } from 'express';
 import { patientService, CreatePatientInput, UpdatePatientInput } from '../services/patientService';
 import { prisma } from '../db';
 import { logger } from '../utils/logger';
+import { AuthRequest } from '../middleware/auth';
 
 export const patientController = {
-  async getAllPatients(req: Request, res: Response) {
+  async getAllPatients(req: AuthRequest, res: Response) {
     try {
-      const patients = await patientService.getAllPatients();
+      // SUPER_ADMIN may list every clinic; everyone else is scoped to the clinic in their JWT.
+      const ownClinic = req.user?.clinicId;
+      const where = req.user?.role === 'SUPER_ADMIN' ? undefined : { clinicId: ownClinic ?? '__none__' };
+      const patients = await patientService.getAllPatients(where);
       res.json(patients);
     } catch (error) {
       res.status(500).json({ error: 'Failed to fetch patients' });
     }
   },
 
-  async getPatientById(req: Request, res: Response) {
+  async getPatientById(req: AuthRequest, res: Response) {
     try {
       const id = parseInt(req.params.id);
       const patient = await patientService.getPatientById(id);
-      if (!patient) {
+      if (!patient || (req.user?.role !== 'SUPER_ADMIN' && patient.clinicId !== req.user?.clinicId)) {
         return res.status(404).json({ error: 'Patient not found' });
       }
       res.json(patient);
@@ -26,9 +30,12 @@ export const patientController = {
     }
   },
 
-  async getPatientsByClinicId(req: Request, res: Response) {
+  async getPatientsByClinicId(req: AuthRequest, res: Response) {
     try {
       const clinicId = req.params.clinicId;
+      if (req.user?.role !== 'SUPER_ADMIN' && req.user?.clinicId !== clinicId) {
+        return res.status(403).json({ error: 'Access denied. You can only access data from your own clinic.' });
+      }
       const patients = await patientService.getPatientsByClinicId(clinicId);
       res.json(patients);
     } catch (error) {
@@ -36,9 +43,16 @@ export const patientController = {
     }
   },
 
-  async createPatient(req: Request, res: Response) {
+  async createPatient(req: AuthRequest, res: Response) {
     try {
-      const input: CreatePatientInput = req.body;
+      const ownClinic = req.user?.clinicId;
+      const input: CreatePatientInput = { ...req.body };
+      if (req.user?.role !== 'SUPER_ADMIN') {
+        if (!ownClinic) {
+          return res.status(403).json({ error: 'User is not associated with a clinic' });
+        }
+        input.clinicId = ownClinic;
+      }
       const patient = await patientService.createPatient(input);
       res.status(201).json(patient);
     } catch (error) {
@@ -46,12 +60,21 @@ export const patientController = {
     }
   },
 
-  async updatePatient(req: Request, res: Response) {
+  async updatePatient(req: AuthRequest, res: Response) {
     try {
       const id = parseInt(req.params.id);
+      const ownClinic = req.user?.clinicId;
+      const existing = await patientService.getPatientById(id);
+      if (!existing || (req.user?.role !== 'SUPER_ADMIN' && existing.clinicId !== ownClinic)) {
+        return res.status(404).json({ error: 'Patient not found' });
+      }
+      if (req.body?.clinicId && req.user?.role !== 'SUPER_ADMIN' && req.body.clinicId !== ownClinic) {
+        return res.status(403).json({ error: 'Access denied. You can only access data from your own clinic.' });
+      }
       const input: UpdatePatientInput = {
         id,
-        ...req.body
+        ...req.body,
+        ...(req.user?.role !== 'SUPER_ADMIN' ? { clinicId: ownClinic } : {})
       };
       const patient = await patientService.updatePatient(input);
       res.json(patient);
@@ -60,9 +83,14 @@ export const patientController = {
     }
   },
 
-  async deletePatient(req: Request, res: Response) {
+  async deletePatient(req: AuthRequest, res: Response) {
     try {
       const id = parseInt(req.params.id);
+      const ownClinic = req.user?.clinicId;
+      const existing = await patientService.getPatientById(id);
+      if (!existing || (req.user?.role !== 'SUPER_ADMIN' && existing.clinicId !== ownClinic)) {
+        return res.status(404).json({ error: 'Patient not found' });
+      }
       const success = await patientService.deletePatient(id);
       if (!success) {
         return res.status(404).json({ error: 'Patient not found' });

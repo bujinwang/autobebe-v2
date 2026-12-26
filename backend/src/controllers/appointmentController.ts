@@ -3,23 +3,36 @@ import { appointmentService, CreateAppointmentInput, UpdateAppointmentInput } fr
 import { patientService } from '../services/patientService';
 import { AuthRequest } from '../middleware/auth';
 
+// Clinic scoping is derived from the JWT (req.user), never from client-supplied input.
+function canAccessClinic(req: AuthRequest, clinicId: string): boolean {
+  return req.user?.role === 'SUPER_ADMIN' ||
+    (!!req.user?.clinicId && req.user.clinicId === clinicId);
+}
+
 export const appointmentController = {
-  async getAllAppointments(req: Request, res: Response) {
+  async getAllAppointments(req: AuthRequest, res: Response) {
     try {
-      const { clinicId } = req.query;
-      
-      // For super admins with clinicId=all, fetch all appointments
-      if (req.body.user?.role === 'SUPER_ADMIN' && (!clinicId || clinicId === 'all')) {
-        const appointments = await appointmentService.getAllAppointments();
+      const user = req.user;
+      const requested = typeof req.query.clinicId === 'string' ? req.query.clinicId : undefined;
+
+      if (user?.role === 'SUPER_ADMIN') {
+        if (!requested || requested === 'all') {
+          const appointments = await appointmentService.getAllAppointments();
+          return res.json(appointments);
+        }
+        const appointments = await appointmentService.getAppointmentsByClinic(requested);
         return res.json(appointments);
       }
-      
-      // For other cases, fetch appointments for the specified clinic
+
+      const clinicId = user?.clinicId;
       if (!clinicId) {
-        return res.status(400).json({ error: 'Clinic ID is required' });
+        return res.status(403).json({ error: 'User is not associated with a clinic' });
+      }
+      if (requested && requested !== clinicId) {
+        return res.status(403).json({ error: 'Access denied. You can only access data from your own clinic.' });
       }
 
-      const appointments = await appointmentService.getAppointmentsByClinic(clinicId as string);
+      const appointments = await appointmentService.getAppointmentsByClinic(clinicId);
       res.json(appointments);
     } catch (error) {
       console.error('Error fetching appointments:', error);
@@ -27,11 +40,11 @@ export const appointmentController = {
     }
   },
 
-  async getAppointmentById(req: Request, res: Response) {
+  async getAppointmentById(req: AuthRequest, res: Response) {
     try {
       const id = parseInt(req.params.id);
       const appointment = await appointmentService.getAppointmentById(id);
-      if (!appointment) {
+      if (!appointment || !canAccessClinic(req, appointment.clinicId)) {
         return res.status(404).json({ error: 'Appointment not found' });
       }
       res.json(appointment);
@@ -40,27 +53,27 @@ export const appointmentController = {
     }
   },
 
-  async getAppointmentsByPatientId(req: Request, res: Response) {
+  async getAppointmentsByPatientId(req: AuthRequest, res: Response) {
     try {
       const patientId = parseInt(req.params.patientId);
       const appointments = await appointmentService.getAppointmentsByPatientId(patientId);
-      res.json(appointments);
+      res.json(appointments.filter((a) => canAccessClinic(req, a.clinicId)));
     } catch (error) {
       res.status(500).json({ error: 'Failed to fetch patient appointments' });
     }
   },
 
-  async getAppointmentsByDate(req: Request, res: Response) {
+  async getAppointmentsByDate(req: AuthRequest, res: Response) {
     try {
       const date = new Date(req.params.date);
       const appointments = await appointmentService.getAppointmentsByDate(date);
-      res.json(appointments);
+      res.json(appointments.filter((a) => canAccessClinic(req, a.clinicId)));
     } catch (error) {
       res.status(500).json({ error: 'Failed to fetch appointments by date' });
     }
   },
 
-  async createAppointment(req: Request, res: Response) {
+  async createAppointment(req: AuthRequest, res: Response) {
     try {
       // Ensure required fields have default values
       const input: CreateAppointmentInput = {
@@ -72,7 +85,18 @@ export const appointmentController = {
         possibleTreatments: req.body.possibleTreatments || '',
         suggestedPrescriptions: req.body.suggestedPrescriptions || ''
       };
-      
+
+      if (req.user?.role !== 'SUPER_ADMIN') {
+        const ownClinic = req.user?.clinicId;
+        if (!ownClinic) {
+          return res.status(403).json({ error: 'User is not associated with a clinic' });
+        }
+        if (req.body.clinicId && req.body.clinicId !== ownClinic) {
+          return res.status(403).json({ error: 'Access denied. You can only access data from your own clinic.' });
+        }
+        input.clinicId = ownClinic;
+      }
+
       console.log('Creating appointment with input:', input);
       const appointment = await appointmentService.createAppointment(input);
       res.status(201).json(appointment);
@@ -83,12 +107,20 @@ export const appointmentController = {
     }
   },
 
-  async updateAppointment(req: Request, res: Response) {
+  async updateAppointment(req: AuthRequest, res: Response) {
     try {
       const id = parseInt(req.params.id);
+      const existing = await appointmentService.getAppointmentById(id);
+      if (!existing || !canAccessClinic(req, existing.clinicId)) {
+        return res.status(404).json({ error: 'Appointment not found' });
+      }
+      if (req.body.clinicId && req.user?.role !== 'SUPER_ADMIN' && req.body.clinicId !== req.user?.clinicId) {
+        return res.status(403).json({ error: 'Access denied. You can only access data from your own clinic.' });
+      }
       const input: UpdateAppointmentInput = {
         id,
         ...req.body,
+        ...(req.user?.role !== 'SUPER_ADMIN' ? { clinicId: req.user?.clinicId } : {}),
         appointmentDate: req.body.appointmentDate ? new Date(req.body.appointmentDate) : undefined
       };
       const appointment = await appointmentService.updateAppointment(input);
@@ -100,9 +132,13 @@ export const appointmentController = {
     }
   },
 
-  async deleteAppointment(req: Request, res: Response) {
+  async deleteAppointment(req: AuthRequest, res: Response) {
     try {
       const id = parseInt(req.params.id);
+      const existing = await appointmentService.getAppointmentById(id);
+      if (!existing || !canAccessClinic(req, existing.clinicId)) {
+        return res.status(404).json({ error: 'Appointment not found' });
+      }
       const success = await appointmentService.deleteAppointment(id);
       if (!success) {
         return res.status(404).json({ error: 'Appointment not found' });
@@ -116,22 +152,27 @@ export const appointmentController = {
   async takeInAppointment(req: AuthRequest, res: Response) {
     try {
       const id = parseInt(req.params.id);
-      
+
       // Ensure user is authenticated
       if (!req.user || !req.user.userId) {
         return res.status(401).json({ error: 'User not authenticated' });
       }
-      
+
+      const existing = await appointmentService.getAppointmentById(id);
+      if (!existing || !canAccessClinic(req, existing.clinicId)) {
+        return res.status(404).json({ error: 'Appointment not found' });
+      }
+
       // Get the current user ID from the auth token
       const doctorId = req.user.userId;
-      
+
       // Update the appointment with in-progress status and assign the doctor
       const input: UpdateAppointmentInput = {
         id,
         status: 'in-progress',
         doctorId
       };
-      
+
       const appointment = await appointmentService.updateAppointment(input);
       res.json(appointment);
     } catch (error) {

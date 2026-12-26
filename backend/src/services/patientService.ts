@@ -15,8 +15,9 @@ export interface UpdatePatientInput extends Partial<CreatePatientInput> {
 }
 
 class PatientService {
-  async getAllPatients(): Promise<Patient[]> {
+  async getAllPatients(where?: { clinicId?: string }): Promise<Patient[]> {
     return prisma.patient.findMany({
+      ...(where ? { where } : {}),
       include: {
         clinic: true
       }

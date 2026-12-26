@@ -82,7 +82,7 @@ const router = Router();
  *       401:
  *         description: Unauthorized
  */
-router.get('/', authenticate, appointmentController.getAllAppointments);
+router.get('/', authenticate, authorizeStaff, appointmentController.getAllAppointments);
 
 /**
  * @swagger
@@ -111,7 +111,7 @@ router.get('/', authenticate, appointmentController.getAllAppointments);
  *       401:
  *         description: Unauthorized
  */
-router.get('/:id', authenticate, appointmentController.getAppointmentById);
+router.get('/:id', authenticate, authorizeStaff, appointmentController.getAppointmentById);
 
 /**
  * @swagger
@@ -139,7 +139,7 @@ router.get('/:id', authenticate, appointmentController.getAppointmentById);
  *       401:
  *         description: Unauthorized
  */
-router.post('/', authenticate, createAppointmentValidation, appointmentController.createAppointment);
+router.post('/', authenticate, authorizeStaff, createAppointmentValidation, appointmentController.createAppointment);
 
 /**
  * @swagger
@@ -174,7 +174,7 @@ router.post('/', authenticate, createAppointmentValidation, appointmentControlle
  *       401:
  *         description: Unauthorized
  */
-router.put('/:id', authenticate, appointmentController.updateAppointment);
+router.put('/:id', authenticate, authorizeStaff, appointmentController.updateAppointment);
 
 /**
  * @swagger
@@ -199,7 +199,7 @@ router.put('/:id', authenticate, appointmentController.updateAppointment);
  *       401:
  *         description: Unauthorized
  */
-router.delete('/:id', authenticate, appointmentController.deleteAppointment);
+router.delete('/:id', authenticate, authorizeStaff, appointmentController.deleteAppointment);
 
 /**
  * @swagger
@@ -228,7 +228,7 @@ router.delete('/:id', authenticate, appointmentController.deleteAppointment);
  *       401:
  *         description: Unauthorized
  */
-router.put('/:id/take', authenticate, appointmentController.takeInAppointment);
+router.put('/:id/take', authenticate, authorizeStaff, appointmentController.takeInAppointment);
 
 /**
  * @swagger
@@ -260,7 +260,7 @@ router.put('/:id/take', authenticate, appointmentController.takeInAppointment);
  *       403:
  *         description: Forbidden - requires staff privileges
  */
-router.get('/date/:date', authenticate, appointmentController.getAppointmentsByDate);
+router.get('/date/:date', authenticate, authorizeStaff, appointmentController.getAppointmentsByDate);
 
 /**
  * @swagger
@@ -291,6 +291,6 @@ router.get('/date/:date', authenticate, appointmentController.getAppointmentsByD
  *       403:
  *         description: Forbidden - requires staff privileges
  */
-router.get('/patient/:patientId', authenticate, appointmentController.getAppointmentsByPatientId);
+router.get('/patient/:patientId', authenticate, authorizeStaff, appointmentController.getAppointmentsByPatientId);
 
 export default router;
