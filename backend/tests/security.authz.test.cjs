@@ -157,6 +157,19 @@ test('auth baseline: forged alg=none JWT -> 401', async () => {
   assert.deepEqual(await res.json(), { message: 'Invalid token' });
 });
 
+test('malformed JSON returns a generic 400 and hides parser internals', async () => {
+  const res = await fetch(`${base}/api/auth/login`, {
+    method: 'POST',
+    headers: { ...ORIGIN, 'Content-Type': 'application/json' },
+    body: '{bad json',
+  });
+  assert.equal(res.status, 400);
+  const body = await res.json();
+  assert.deepEqual(body, { success: false, error: { message: 'Invalid JSON body' } });
+  const raw = JSON.stringify(body);
+  assert.doesNotMatch(raw, /Expected property|position|SyntaxError|stack/i);
+});
+
 test('role guards work: STAFF cannot create staff and PATIENT cannot list patients -> 403', async () => {
   const res = await api('/api/staff', {
     method: 'POST', token: tokens.staff2,
