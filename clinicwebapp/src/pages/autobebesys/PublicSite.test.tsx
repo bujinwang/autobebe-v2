@@ -106,13 +106,20 @@ test('pen testing guide explains AI-driven attacks and links to a security revie
     'Four snapshots from the last eight weeks',
     'What a pen test adds',
     'What good looks like now',
+    'The bottleneck is the fix, not the finding',
     'Where I come in',
+    'Find it.',
+    'Fix it quickly.',
+    'Prove it.',
     'Canada: roughly 125,000 documents',
     'Belgium: 1.2 million people',
     'It proves the gap instead of listing it.',
   ]) {
     expect(screen.getByRole('heading', { name: title })).toBeVisible();
   }
+  expect(screen.getByText(/I do both sides of the work/)).toBeVisible();
+  expect(screen.getByText(/fix what I find quickly/)).toBeVisible();
+  expect(screen.getByRole('heading', { name: 'Find it. Fix it. Prove it — before an agent gets there.' })).toBeVisible();
   expect(screen.getByRole('link', { name: /Discuss a security review/ })).toHaveAttribute('href', '/contact?topic=security');
   expect(screen.getByRole('link', { name: /CERT-EU, “AI-driven attacks are here/ })).toHaveAttribute('href', 'https://cert.europa.eu/blog/close-the-doors-before-the-break');
   expect(screen.getByRole('link', { name: '780-278-5588' })).toHaveAttribute('href', 'tel:+17802785588');
