@@ -96,6 +96,7 @@ export default function SecurityWork() {
         <h1>Security work, in brief</h1>
         <p className="ab-lede">Three recent security reviews for a Canadian software company, published anonymously. Each sets out the question, what was reviewed and what the work found.</p>
         <p>Client names and details that could identify the system are withheld. These notes describe work I have done; they are not a client endorsement or a security certification.</p>
+        <Link className="ab-link" to="/case-studies">Read AI and security case studies <ArrowUpRight size={18} aria-hidden="true" /></Link>
         <div className="ab-list ab-work">
           {reviews.map(review => (
             <article key={review.number}>

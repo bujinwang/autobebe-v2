@@ -1,6 +1,6 @@
 import { applySeo, buildPageSchema, normalizePathname, resolveSeo, siteMeta } from './seo';
 
-const expectedPaths = ['/', '/about', '/blog', '/careers', '/contact', '/platforms', '/privacy', '/security'];
+const expectedPaths = ['/', '/about', '/blog', '/careers', '/case-studies', '/contact', '/platforms', '/privacy', '/security'];
 
 test('normalizes paths and strips query strings and trailing slashes', () => {
   expect(normalizePathname('/about/?utm_source=test#team')).toBe('/about');
@@ -28,6 +28,7 @@ test('every public page has unique metadata, a canonical URL and page schema', (
   });
 
   expect(buildPageSchema('/security')?.['@type']).toBe('CollectionPage');
+  expect(buildPageSchema('/case-studies')?.['@type']).toBe('CollectionPage');
   expect(buildPageSchema('/contact')?.['@type']).toBe('ContactPage');
 });
 

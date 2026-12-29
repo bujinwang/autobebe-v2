@@ -26,6 +26,11 @@
       "description": "Anonymised notes from recent security reviews, plus hands-on privacy fixes, attack recovery, DDoS response and performance tuning.",
       "schemaType": "CollectionPage"
     },
+    "/case-studies": {
+      "title": "AI & security case studies | Autobebe Systems",
+      "description": "How Bert Wang builds AI with access control, audit trails and measured results, and what recent independent security reviews found.",
+      "schemaType": "CollectionPage"
+    },
     "/platforms": {
       "title": "JoyTriage & AIBeautyLens | Autobebe Systems",
       "description": "Meet Autobebe's clinical AI apps: JoyTriage for patient intake and symptom summaries, and AIBeautyLens for AI-assisted aesthetic skin analysis.",

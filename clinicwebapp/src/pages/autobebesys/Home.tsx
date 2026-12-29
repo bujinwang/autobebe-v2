@@ -92,7 +92,10 @@ export default function Home() {
             <h2 id="case-study-title">Four minutes saved per claim</h2>
             <p>Claims staff used to read each document and enter the details by hand. Bert built a workflow that reads the document, extracts key fields and prepares the claim for review.</p>
             <p>Staff still check the result. An audit trail records each step, so a reviewer can trace a decision back to the original claim.</p>
-            <Link className="ab-link" to="/blog">Plan your own pilot <ArrowRight size={18} aria-hidden="true" /></Link>
+            <div className="ab-links">
+              <Link className="ab-link" to="/case-studies">Read the case studies <ArrowRight size={18} aria-hidden="true" /></Link>
+              <Link className="ab-link" to="/blog">Plan your own pilot <ArrowRight size={18} aria-hidden="true" /></Link>
+            </div>
           </div>
           <figure className="ab-chart">
             <figcaption>Processing time per claim</figcaption>
@@ -113,6 +116,7 @@ export default function Home() {
           <p>Recent security reviews for a Canadian software company cover access control, source-code review and source-code escrow. The notes are anonymous; client details are withheld. His work also includes privacy fixes, post-attack recovery, DDoS response and performance tuning.</p>
           <div className="ab-links">
             <Link className="ab-link" to="/security">Read the security work <ArrowRight size={18} aria-hidden="true" /></Link>
+            <Link className="ab-link" to="/case-studies">Read the case studies <ArrowRight size={18} aria-hidden="true" /></Link>
             <Link className="ab-link" to="/about">Meet Bert Wang <ArrowRight size={18} aria-hidden="true" /></Link>
           </div>
         </div>

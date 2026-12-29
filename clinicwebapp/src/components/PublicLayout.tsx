@@ -7,7 +7,7 @@ import ProjectChat from '../projectChat/ProjectChat';
 
 const links = [
   ['Services', '/#services'],
-  ['Case study', '/#case-study'],
+  ['Case studies', '/case-studies'],
   ['Security', '/security'],
   ['About', '/about'],
 ];
@@ -82,6 +82,7 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
             <Brand />
             <nav aria-label="Footer">
               <Link to="/blog">AI pilot guide</Link>
+              <Link to="/case-studies">Case studies</Link>
               <Link to="/security">Security work</Link>
               <Link to="/platforms">Our apps</Link>
               <Link to="/login">Clinic sign-in</Link>

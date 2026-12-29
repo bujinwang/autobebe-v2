@@ -4,8 +4,9 @@ import LandingPage from '../LandingPage';
 import Contact from './Contact';
 import Platforms from './Platforms';
 import SecurityWork from './SecurityWork';
+import CaseStudies from './CaseStudies';
 import PublicLayout from '../../components/PublicLayout';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import contactService from '../../services/contactService';
 
@@ -62,6 +63,37 @@ test('the security page renders in the public layout and marks the nav item curr
   render(<MemoryRouter initialEntries={['/security']}><PublicLayout><SecurityWork /></PublicLayout></MemoryRouter>);
   expect(screen.getByRole('link', { name: 'Security' })).toHaveAttribute('aria-current', 'location');
   expect(document.title).toBe('Security work, in brief | Autobebe Systems');
+});
+
+test('case studies page covers AI products and anonymous security reviews', () => {
+  const { container } = render(<MemoryRouter><CaseStudies /></MemoryRouter>);
+  expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('AI and security, in practice');
+  for (const title of [
+    'Four minutes saved per claim',
+    'An AI intake app that keeps each clinic’s patients inside its clinic',
+    'An AI assistant that can’t move money on its own',
+    'Searchable testimony, with the chain of custody intact',
+    'A vision pipeline that won’t invent its numbers',
+    'The main site was well defended. A subsidiary site carried the risk.',
+    'The portal held. The email domain was the way in.',
+    'Zero web vulnerabilities — and a 2014 repository',
+    'The website was fine. The SSH server was six years unsupported.',
+  ]) {
+    expect(screen.getByRole('heading', { name: title })).toBeVisible();
+  }
+  expect(container.querySelectorAll('.ab-work article')).toHaveLength(9);
+  expect(screen.getByRole('link', { name: /Discuss your project/ })).toHaveAttribute('href', '/contact');
+  expect(screen.getByRole('link', { name: '780-278-5588' })).toHaveAttribute('href', 'tel:+17802785588');
+  expect(screen.getByRole('link', { name: 'bert@autobebesys.com' })).toHaveAttribute('href', 'mailto:bert@autobebesys.com');
+  expect(screen.getByRole('link', { name: /See the software-company reviews on the security page/ })).toHaveAttribute('href', '/security');
+  expect(screen.queryByText(/Fortis|Finvo|realtor\.ca|Zenwire|Technology North|RoboCoach/i)).toBeNull();
+});
+
+test('the case studies page renders in the public layout and marks the nav item current', () => {
+  render(<MemoryRouter initialEntries={['/case-studies']}><PublicLayout><CaseStudies /></PublicLayout></MemoryRouter>);
+  const nav = within(screen.getByRole('navigation', { name: 'Main' }));
+  expect(nav.getByRole('link', { name: 'Case studies' })).toHaveAttribute('aria-current', 'location');
+  expect(document.title).toBe('AI & security case studies | Autobebe Systems');
 });
 
 test('menu supports dismissal by keyboard', () => {
