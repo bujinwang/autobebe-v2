@@ -99,6 +99,22 @@ const aiCaseStudies = [
 const securityReviews = [
   {
     number: '06',
+    kind: 'Access-control review',
+    sector: 'Workforce services',
+    title: 'The network gate was in the browser. The API took any token.',
+    paragraphs: [
+      'A workforce-services platform gave its digitised-records modules two guards: they were meant to open only from the company network, and only to users assigned to them. Both guards lived in the browser — a network check compared the visitor’s public IP against a prefix list shipped in the JavaScript, and module assignment only filtered the sidebar. The API behind them checked neither: it forwarded requests without checking assignment or origin, and the module service accepted any structurally valid token without verifying its signature.',
+      'A forged, unsigned token — from a home connection, with no account — returned the customer list on the test instance. On the production host the same token returned real customer records, locations and order data; with an admin claim, the core API returned the user table — 215 accounts, each with a password-reset key. Every request was a read-only GET and nothing was changed. It was reported privately to the engineering team with the fix path: verify tokens against the identity provider’s keys, enforce module assignment and network policy on the server, and treat the browser check as a hint.',
+      'A week later an external review of the production host found the same trust gap reachable from the open internet: the Django backend was answering on two extra application ports, one without TLS, with DEBUG on — exposing middleware source, the URL map, settings and database coordinates. That review closed with 11 findings: 1 Critical, 1 High, 4 Medium, 3 Low, 2 Info.',
+    ],
+    facts: [
+      ['Focus', 'Access control and token trust'],
+      ['How', 'Code review, read-only forged-token reproduction, external verification'],
+      ['Result', 'Critical bypass confirmed in production; reported privately'],
+    ],
+  },
+  {
+    number: '07',
     kind: 'External review',
     sector: 'Utility',
     title: 'The main site was well defended. A subsidiary site carried the risk.',
@@ -113,7 +129,7 @@ const securityReviews = [
     ],
   },
   {
-    number: '07',
+    number: '08',
     kind: 'External review',
     sector: 'Accounting',
     title: 'The portal held. The email domain was the way in.',
@@ -128,7 +144,7 @@ const securityReviews = [
     ],
   },
   {
-    number: '08',
+    number: '09',
     kind: 'External review',
     sector: 'Retail',
     title: 'Zero web vulnerabilities — and a 2014 repository',
@@ -143,7 +159,7 @@ const securityReviews = [
     ],
   },
   {
-    number: '09',
+    number: '10',
     kind: 'External review',
     sector: 'Non-profit',
     title: 'The website was fine. The SSH server was six years unsupported.',
@@ -241,7 +257,7 @@ export default function CaseStudies() {
         <div className="ab-wrap ab-section">
           <div className="ab-label">Security reviews, in the field</div>
           <h2 id="case-studies-security-title">The tool is a first draft. The reviewer signs the findings.</h2>
-          <p className="ab-method-intro">Recent external reviews for Canadian organisations, published anonymously. Each begins with the question the owner asked and ends with a prioritised, read-only report. Names and details that could identify the system are withheld.</p>
+          <p className="ab-method-intro">Recent security reviews for Canadian organisations, published anonymously. Each begins with what was observable and ends with a prioritised fix path. Names and details that could identify the system are withheld.</p>
           <div className="ab-list ab-work">
             {securityReviews.map(item => <WorkCard key={item.number} item={item} />)}
           </div>

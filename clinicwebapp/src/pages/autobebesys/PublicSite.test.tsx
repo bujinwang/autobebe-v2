@@ -74,6 +74,7 @@ test('case studies page covers AI products and anonymous security reviews', () =
     'An AI assistant that can’t move money on its own',
     'Searchable testimony, with the chain of custody intact',
     'A vision pipeline that won’t invent its numbers',
+    'The network gate was in the browser. The API took any token.',
     'The main site was well defended. A subsidiary site carried the risk.',
     'The portal held. The email domain was the way in.',
     'Zero web vulnerabilities — and a 2014 repository',
@@ -81,7 +82,7 @@ test('case studies page covers AI products and anonymous security reviews', () =
   ]) {
     expect(screen.getByRole('heading', { name: title })).toBeVisible();
   }
-  expect(container.querySelectorAll('.ab-work article')).toHaveLength(9);
+  expect(container.querySelectorAll('.ab-work article')).toHaveLength(10);
   expect(screen.getByRole('link', { name: /Discuss your project/ })).toHaveAttribute('href', '/contact');
   expect(screen.getByRole('link', { name: '780-278-5588' })).toHaveAttribute('href', 'tel:+17802785588');
   expect(screen.getByRole('link', { name: 'bert@autobebesys.com' })).toHaveAttribute('href', 'mailto:bert@autobebesys.com');
