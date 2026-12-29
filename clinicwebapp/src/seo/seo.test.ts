@@ -1,6 +1,6 @@
 import { applySeo, buildPageSchema, normalizePathname, resolveSeo, siteMeta } from './seo';
 
-const expectedPaths = ['/', '/about', '/blog', '/careers', '/case-studies', '/contact', '/platforms', '/privacy', '/security'];
+const expectedPaths = ['/', '/about', '/blog', '/careers', '/case-studies', '/contact', '/platforms', '/privacy', '/security', '/security/pen-testing'];
 
 test('normalizes paths and strips query strings and trailing slashes', () => {
   expect(normalizePathname('/about/?utm_source=test#team')).toBe('/about');

@@ -30,6 +30,7 @@ const CareersPage = React.lazy(() => import('./pages/autobebesys/Careers'));
 const PrivacyPage = React.lazy(() => import('./pages/autobebesys/Privacy'));
 const SecurityWorkPage = React.lazy(() => import('./pages/autobebesys/SecurityWork'));
 const CaseStudiesPage = React.lazy(() => import('./pages/autobebesys/CaseStudies'));
+const PenTestingPage = React.lazy(() => import('./pages/autobebesys/PenTesting'));
 
 // Loading component for Suspense fallback
 const LoadingFallback = () => (
@@ -113,6 +114,11 @@ const AppRoutes = () => {
         <Route path="/case-studies" element={
           <PublicLayout>
             <CaseStudiesPage />
+          </PublicLayout>
+        } />
+        <Route path="/security/pen-testing" element={
+          <PublicLayout>
+            <PenTestingPage />
           </PublicLayout>
         } />
 

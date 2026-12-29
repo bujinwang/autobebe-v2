@@ -26,6 +26,10 @@
       "description": "Anonymised notes from recent security reviews, plus hands-on privacy fixes, attack recovery, DDoS response and performance tuning.",
       "schemaType": "CollectionPage"
     },
+    "/security/pen-testing": {
+      "title": "Pen tests in the age of AI attacks | Autobebe Systems",
+      "description": "Since late 2026, AI agents have driven real intrusions on governments and services. How read-only pen testing finds the open door first."
+    },
     "/case-studies": {
       "title": "AI & security case studies | Autobebe Systems",
       "description": "How Bert Wang builds AI with access control, audit trails and measured results, and what recent independent security reviews found.",

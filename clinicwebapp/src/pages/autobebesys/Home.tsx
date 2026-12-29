@@ -116,6 +116,7 @@ export default function Home() {
           <p>Recent security reviews for a Canadian software company cover access control, source-code review and source-code escrow. The notes are anonymous; client details are withheld. His work also includes privacy fixes, post-attack recovery, DDoS response and performance tuning.</p>
           <div className="ab-links">
             <Link className="ab-link" to="/security">Read the security work <ArrowRight size={18} aria-hidden="true" /></Link>
+            <Link className="ab-link" to="/security/pen-testing">Why pen tests matter in the age of AI attacks <ArrowRight size={18} aria-hidden="true" /></Link>
             <Link className="ab-link" to="/case-studies">Read the case studies <ArrowRight size={18} aria-hidden="true" /></Link>
             <Link className="ab-link" to="/about">Meet Bert Wang <ArrowRight size={18} aria-hidden="true" /></Link>
           </div>

@@ -83,6 +83,7 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
             <nav aria-label="Footer">
               <Link to="/blog">AI pilot guide</Link>
               <Link to="/case-studies">Case studies</Link>
+              <Link to="/security/pen-testing">Pen testing guide</Link>
               <Link to="/security">Security work</Link>
               <Link to="/platforms">Our apps</Link>
               <Link to="/login">Clinic sign-in</Link>

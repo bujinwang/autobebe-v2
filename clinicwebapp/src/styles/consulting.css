@@ -117,7 +117,17 @@
 .ab-list article { padding-block: 1.5rem; border-top: 1px solid var(--rule); }
 .ab-list p { margin-top: .6rem; }
 .ab-guide { max-width: 750px; }
+.ab-guide > h2 { margin-top: 3.4rem; }
+.ab-guide > h2 + p { margin-top: .9rem; }
+.ab-guide > ol { margin: 1.2rem 0 0; padding-left: 1.35rem; color: var(--muted); }
+.ab-guide > ol li { margin-top: .7rem; }
+.ab-guide > ol li::marker { color: var(--teal); font-weight: 650; }
 .ab-guide .ab-list { margin-top: 3rem; }
+.ab-sources { margin-top: 3.4rem; padding-top: 1.6rem; border-top: 1px solid var(--rule); }
+.ab-sources h2 { font-size: 1.4rem; }
+.ab-sources ol { margin: 1rem 0 0; padding-left: 1.35rem; }
+.ab-sources li { margin-top: .55rem; font-size: .86rem; line-height: 1.55; color: var(--muted); }
+.ab-sources a { color: var(--teal); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
 .ab-incident { border-top: 1px solid var(--rule); }
 .ab-links { display: flex; flex-wrap: wrap; gap: .2rem 1.8rem; align-items: center; }
 .ab-links .ab-link { margin-top: 1.3rem; }
